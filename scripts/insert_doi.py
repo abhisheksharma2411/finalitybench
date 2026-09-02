@@ -14,7 +14,11 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PLACEHOLDER = "ZENODO_DOI_PLACEHOLDER"
+#: The placeholder as it appears in LaTeX, where the underscores are escaped.
+#: Matching the unescaped spelling silently does nothing, which is exactly what
+#: happened the first time this ran.
+PLACEHOLDER = r"ZENODO\_DOI\_PLACEHOLDER"
+PLAIN_PLACEHOLDER = "ZENODO_DOI_PLACEHOLDER"
 
 
 def main(doi: str) -> int:
@@ -24,8 +28,10 @@ def main(doi: str) -> int:
 
     tex = ROOT / "paper" / "finalitybench.tex"
     body = tex.read_text()
-    if PLACEHOLDER in body:
-        tex.write_text(body.replace(PLACEHOLDER, doi.replace("_", r"\_")))
+    escaped = doi.replace("_", r"\_")
+    if PLACEHOLDER in body or PLAIN_PLACEHOLDER in body:
+        body = body.replace(PLACEHOLDER, escaped).replace(PLAIN_PLACEHOLDER, escaped)
+        tex.write_text(body)
         print(f"  paper/finalitybench.tex <- {doi}")
     elif doi in body:
         print("  paper already carries this DOI")
