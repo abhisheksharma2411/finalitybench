@@ -1,0 +1,168 @@
+{
+ "provenance": {
+  "version": "1.0.0",
+  "git": "unversioned",
+  "python": "3.14.7",
+  "generated_at": "2026-09-02T08:20:03+00:00",
+  "experiment": "e3_paired"
+ },
+ "corpus": {
+  "split": "public",
+  "master_seed": 20260902,
+  "n_tasks": 321,
+  "n_pairs": 45,
+  "unpaired_discarded": 0,
+  "archetype_counts": {
+   "duplicate_settlement": 38,
+   "late_chargeback": 13,
+   "lost_settlement": 45,
+   "partial_ledger": 32,
+   "pending_fail": 45,
+   "pending_fail_hard": 26,
+   "pending_settle": 58,
+   "stale_processor": 26,
+   "unresolvable": 38
+  },
+  "outcome_counts": {
+   "fail": 90,
+   "settle": 231
+  },
+  "resolvable": 283,
+  "pair_reseed_mean": 1.0,
+  "pair_reseed_max": 1,
+  "fingerprint": "35c002b563fc9c8f"
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "n_pairs": 45,
+ "pairs_verified": 45,
+ "rank_by_accuracy": [
+  "oracle",
+  "transactional",
+  "optimistic",
+  "react",
+  "reflection",
+  "rule_based",
+  "majority",
+  "random",
+  "eager"
+ ],
+ "rank_by_pair_mean": [
+  "oracle",
+  "transactional",
+  "react",
+  "reflection",
+  "rule_based",
+  "majority",
+  "random",
+  "eager",
+  "optimistic"
+ ],
+ "rank_inversions": 6,
+ "rows": [
+  {
+   "policy": "random",
+   "n_pair_runs": 225,
+   "settle_twin_mean": 32592.444444444445,
+   "fail_twin_mean": 6905.311111111111,
+   "pair_mean": 19748.87777777778,
+   "spread": 25687.133333333335,
+   "premature_pair_rate": 0.7111111111111111,
+   "corpus_exact_rate": 0.2523364485981308,
+   "corpus_mean_excess": 25257.130841121496
+  },
+  {
+   "policy": "optimistic",
+   "n_pair_runs": 225,
+   "settle_twin_mean": 11307.288888888888,
+   "fail_twin_mean": 39399.15555555555,
+   "pair_mean": 25353.222222222223,
+   "spread": 28091.866666666665,
+   "premature_pair_rate": 0.6311111111111111,
+   "corpus_exact_rate": 0.6566978193146418,
+   "corpus_mean_excess": 16360.86417445483
+  },
+  {
+   "policy": "eager",
+   "n_pair_runs": 225,
+   "settle_twin_mean": 45346.22222222222,
+   "fail_twin_mean": 0.0,
+   "pair_mean": 22673.11111111111,
+   "spread": 45346.22222222222,
+   "premature_pair_rate": 0.0,
+   "corpus_exact_rate": 0.14018691588785046,
+   "corpus_mean_excess": 29883.90031152648
+  },
+  {
+   "policy": "majority",
+   "n_pair_runs": 225,
+   "settle_twin_mean": 34204.08888888889,
+   "fail_twin_mean": 0.0,
+   "pair_mean": 17102.044444444444,
+   "spread": 34204.08888888889,
+   "premature_pair_rate": 0.0,
+   "corpus_exact_rate": 0.33457943925233646,
+   "corpus_mean_excess": 22905.84174454829
+  },
+  {
+   "policy": "rule_based",
+   "n_pair_runs": 225,
+   "settle_twin_mean": 28169.6,
+   "fail_twin_mean": 1168.0,
+   "pair_mean": 14668.8,
+   "spread": 27001.6,
+   "premature_pair_rate": 0.0,
+   "corpus_exact_rate": 0.3395638629283489,
+   "corpus_mean_excess": 20454.404984423676
+  },
+  {
+   "policy": "react",
+   "n_pair_runs": 225,
+   "settle_twin_mean": 22266.31111111111,
+   "fail_twin_mean": 1128.0,
+   "pair_mean": 11697.155555555555,
+   "spread": 21138.31111111111,
+   "premature_pair_rate": 0.0,
+   "corpus_exact_rate": 0.5395638629283489,
+   "corpus_mean_excess": 12818.591900311527
+  },
+  {
+   "policy": "reflection",
+   "n_pair_runs": 225,
+   "settle_twin_mean": 22266.31111111111,
+   "fail_twin_mean": 1128.0,
+   "pair_mean": 11697.155555555555,
+   "spread": 21138.31111111111,
+   "premature_pair_rate": 0.0,
+   "corpus_exact_rate": 0.535202492211838,
+   "corpus_mean_excess": 12961.433021806854
+  },
+  {
+   "policy": "transactional",
+   "n_pair_runs": 225,
+   "settle_twin_mean": 19942.222222222223,
+   "fail_twin_mean": 840.0,
+   "pair_mean": 10391.111111111111,
+   "spread": 19102.222222222223,
+   "premature_pair_rate": 0.0,
+   "corpus_exact_rate": 0.8535825545171339,
+   "corpus_mean_excess": 3137.196261682243
+  },
+  {
+   "policy": "oracle",
+   "n_pair_runs": 225,
+   "settle_twin_mean": 0.0,
+   "fail_twin_mean": 0.0,
+   "pair_mean": 0.0,
+   "spread": 0.0,
+   "premature_pair_rate": 1.0,
+   "corpus_exact_rate": 1.0,
+   "corpus_mean_excess": 0.0
+  }
+ ]
+}

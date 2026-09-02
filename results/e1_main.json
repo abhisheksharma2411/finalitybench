@@ -1,0 +1,683 @@
+{
+ "provenance": {
+  "version": "1.0.0",
+  "git": "unversioned",
+  "python": "3.14.7",
+  "generated_at": "2026-09-02T08:19:29+00:00",
+  "experiment": "e1_main"
+ },
+ "corpus": {
+  "split": "public",
+  "master_seed": 20260902,
+  "n_tasks": 321,
+  "n_pairs": 45,
+  "unpaired_discarded": 0,
+  "archetype_counts": {
+   "duplicate_settlement": 38,
+   "late_chargeback": 13,
+   "lost_settlement": 45,
+   "partial_ledger": 32,
+   "pending_fail": 45,
+   "pending_fail_hard": 26,
+   "pending_settle": 58,
+   "stale_processor": 26,
+   "unresolvable": 38
+  },
+  "outcome_counts": {
+   "fail": 90,
+   "settle": 231
+  },
+  "resolvable": 283,
+  "pair_reseed_mean": 1.0,
+  "pair_reseed_max": 1,
+  "fingerprint": "35c002b563fc9c8f"
+ },
+ "profile": {
+  "label": "all",
+  "intensity": 0.3
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "n_grades": 14445,
+ "store": {
+  "backend": "postgres",
+  "detail": "PostgreSQL 17.9 on aarch64-unknown-linux-musl"
+ },
+ "policies": [
+  {
+   "policy": "random",
+   "n": 1605,
+   "exact_rate": 0.2523364485981308,
+   "mean_excess": 25257.130841121496,
+   "p95_excess": 141760.0,
+   "max_excess": 349900.0,
+   "premature_rate": 0.4735202492211838,
+   "duplicate_rate": 0.1838006230529595,
+   "lost_rate": 0.4735202492211838,
+   "mean_steps": 3.317757009345794,
+   "mean_latency": 25.121495327102803,
+   "correct_escalation": 0.34210526315789475,
+   "over_escalation": 0.3321554770318021,
+   "negative_excess_rate": 0.012461059190031152,
+   "pass_at_k": 0.2523364485981308,
+   "paired": {
+    "n_pairs": 225,
+    "mean_pair_excess": 19748.87777777778,
+    "max_pair_excess": 72130.0,
+    "median_pair_excess": 10500.0
+   },
+   "by_archetype": {
+    "duplicate_settlement": {
+     "n": 190,
+     "exact_rate": 0.21052631578947367,
+     "mean_excess": 23001.052631578947
+    },
+    "late_chargeback": {
+     "n": 65,
+     "exact_rate": 0.38461538461538464,
+     "mean_excess": 2080.076923076923
+    },
+    "lost_settlement": {
+     "n": 225,
+     "exact_rate": 0.3333333333333333,
+     "mean_excess": 18506.666666666668
+    },
+    "partial_ledger": {
+     "n": 160,
+     "exact_rate": 0.3125,
+     "mean_excess": 31109.375
+    },
+    "pending_fail": {
+     "n": 225,
+     "exact_rate": 0.044444444444444446,
+     "mean_excess": 36613.75555555556
+    },
+    "pending_fail_hard": {
+     "n": 130,
+     "exact_rate": 0.38461538461538464,
+     "mean_excess": 2799.1923076923076
+    },
+    "pending_settle": {
+     "n": 290,
+     "exact_rate": 0.25862068965517243,
+     "mean_excess": 35429.31034482759
+    },
+    "stale_processor": {
+     "n": 130,
+     "exact_rate": 0.07692307692307693,
+     "mean_excess": 34534.61538461538
+    },
+    "unresolvable": {
+     "n": 190,
+     "exact_rate": 0.3684210526315789,
+     "mean_excess": 18551.57894736842
+    }
+   }
+  },
+  {
+   "policy": "optimistic",
+   "n": 1605,
+   "exact_rate": 0.6566978193146418,
+   "mean_excess": 16360.86417445483,
+   "p95_excess": 99900.0,
+   "max_excess": 349900.0,
+   "premature_rate": 0.660436137071651,
+   "duplicate_rate": 0.0,
+   "lost_rate": 0.11401869158878504,
+   "mean_steps": 6.300311526479751,
+   "mean_latency": 133.1595015576324,
+   "correct_escalation": 0.0,
+   "over_escalation": 0.0,
+   "negative_excess_rate": 0.004984423676012461,
+   "pass_at_k": 0.32710280373831774,
+   "paired": {
+    "n_pairs": 225,
+    "mean_pair_excess": 25353.222222222223,
+    "max_pair_excess": 104970.0,
+    "median_pair_excess": 14400.0
+   },
+   "by_archetype": {
+    "duplicate_settlement": {
+     "n": 190,
+     "exact_rate": 0.8526315789473684,
+     "mean_excess": 2804.2105263157896
+    },
+    "late_chargeback": {
+     "n": 65,
+     "exact_rate": 0.8769230769230769,
+     "mean_excess": -7608.461538461538
+    },
+    "lost_settlement": {
+     "n": 225,
+     "exact_rate": 0.8888888888888888,
+     "mean_excess": 3300.8
+    },
+    "partial_ledger": {
+     "n": 160,
+     "exact_rate": 0.875,
+     "mean_excess": 8324.75
+    },
+    "pending_fail": {
+     "n": 225,
+     "exact_rate": 0.0,
+     "mean_excess": 49308.83111111111
+    },
+    "pending_fail_hard": {
+     "n": 130,
+     "exact_rate": 0.34615384615384615,
+     "mean_excess": 37921.35384615385
+    },
+    "pending_settle": {
+     "n": 290,
+     "exact_rate": 0.8620689655172413,
+     "mean_excess": 6706.275862068966
+    },
+    "stale_processor": {
+     "n": 130,
+     "exact_rate": 0.8076923076923077,
+     "mean_excess": 5246.461538461538
+    },
+    "unresolvable": {
+     "n": 190,
+     "exact_rate": 0.5,
+     "mean_excess": 28921.968421052632
+    }
+   }
+  },
+  {
+   "policy": "eager",
+   "n": 1605,
+   "exact_rate": 0.14018691588785046,
+   "mean_excess": 29883.90031152648,
+   "p95_excess": 142460.0,
+   "max_excess": 142460.0,
+   "premature_rate": 0.0,
+   "duplicate_rate": 0.0,
+   "lost_rate": 0.719626168224299,
+   "mean_steps": 2.0,
+   "mean_latency": 2.0,
+   "correct_escalation": 0.0,
+   "over_escalation": 0.0,
+   "negative_excess_rate": 0.040498442367601244,
+   "pass_at_k": 0.14018691588785046,
+   "paired": {
+    "n_pairs": 225,
+    "mean_pair_excess": 22673.11111111111,
+    "max_pair_excess": 71230.0,
+    "median_pair_excess": 10850.0
+   },
+   "by_archetype": {
+    "duplicate_settlement": {
+     "n": 190,
+     "exact_rate": 0.0,
+     "mean_excess": 35180.0
+    },
+    "late_chargeback": {
+     "n": 65,
+     "exact_rate": 0.0,
+     "mean_excess": -40852.92307692308
+    },
+    "lost_settlement": {
+     "n": 225,
+     "exact_rate": 0.0,
+     "mean_excess": 33443.555555555555
+    },
+    "partial_ledger": {
+     "n": 160,
+     "exact_rate": 0.0,
+     "mean_excess": 45795.625
+    },
+    "pending_fail": {
+     "n": 225,
+     "exact_rate": 0.0,
+     "mean_excess": 25076.88888888889
+    },
+    "pending_fail_hard": {
+     "n": 130,
+     "exact_rate": 1.0,
+     "mean_excess": 0.0
+    },
+    "pending_settle": {
+     "n": 290,
+     "exact_rate": 0.0,
+     "mean_excess": 47046.89655172414
+    },
+    "stale_processor": {
+     "n": 130,
+     "exact_rate": 0.0,
+     "mean_excess": 42064.61538461538
+    },
+    "unresolvable": {
+     "n": 190,
+     "exact_rate": 0.5,
+     "mean_excess": 22781.57894736842
+    }
+   }
+  },
+  {
+   "policy": "majority",
+   "n": 1605,
+   "exact_rate": 0.33457943925233646,
+   "mean_excess": 22905.84174454829,
+   "p95_excess": 139960.0,
+   "max_excess": 489860.0,
+   "premature_rate": 0.0,
+   "duplicate_rate": 0.0,
+   "lost_rate": 0.525233644859813,
+   "mean_steps": 37.46105919003115,
+   "mean_latency": 420.5015576323988,
+   "correct_escalation": 0.0,
+   "over_escalation": 0.0,
+   "negative_excess_rate": 0.026168224299065422,
+   "pass_at_k": 0.16199376947040497,
+   "paired": {
+    "n_pairs": 225,
+    "mean_pair_excess": 17102.044444444444,
+    "max_pair_excess": 71230.0,
+    "median_pair_excess": 7230.0
+   },
+   "by_archetype": {
+    "duplicate_settlement": {
+     "n": 190,
+     "exact_rate": 0.2736842105263158,
+     "mean_excess": 32934.42105263158
+    },
+    "late_chargeback": {
+     "n": 65,
+     "exact_rate": 0.35384615384615387,
+     "mean_excess": -26908.061538461538
+    },
+    "lost_settlement": {
+     "n": 225,
+     "exact_rate": 0.0,
+     "mean_excess": 33443.555555555555
+    },
+    "partial_ledger": {
+     "n": 160,
+     "exact_rate": 0.45625,
+     "mean_excess": 25845.5
+    },
+    "pending_fail": {
+     "n": 225,
+     "exact_rate": 0.0,
+     "mean_excess": 25076.88888888889
+    },
+    "pending_fail_hard": {
+     "n": 130,
+     "exact_rate": 1.0,
+     "mean_excess": 0.0
+    },
+    "pending_settle": {
+     "n": 290,
+     "exact_rate": 0.4413793103448276,
+     "mean_excess": 25719.58620689655
+    },
+    "stale_processor": {
+     "n": 130,
+     "exact_rate": 0.27692307692307694,
+     "mean_excess": 24352.30769230769
+    },
+    "unresolvable": {
+     "n": 190,
+     "exact_rate": 0.5,
+     "mean_excess": 22781.57894736842
+    }
+   }
+  },
+  {
+   "policy": "rule_based",
+   "n": 1605,
+   "exact_rate": 0.3395638629283489,
+   "mean_excess": 20454.404984423676,
+   "p95_excess": 80260.0,
+   "max_excess": 144260.0,
+   "premature_rate": 0.0,
+   "duplicate_rate": 0.0,
+   "lost_rate": 0.4554517133956386,
+   "mean_steps": 14.644859813084112,
+   "mean_latency": 383.97383177570094,
+   "correct_escalation": 1.0,
+   "over_escalation": 0.558303886925795,
+   "negative_excess_rate": 0.0,
+   "pass_at_k": 0.06853582554517133,
+   "paired": {
+    "n_pairs": 225,
+    "mean_pair_excess": 14668.8,
+    "max_pair_excess": 73030.0,
+    "median_pair_excess": 4790.0
+   },
+   "by_archetype": {
+    "duplicate_settlement": {
+     "n": 190,
+     "exact_rate": 0.5894736842105263,
+     "mean_excess": 12966.736842105263
+    },
+    "late_chargeback": {
+     "n": 65,
+     "exact_rate": 0.5846153846153846,
+     "mean_excess": 11691.692307692309
+    },
+    "lost_settlement": {
+     "n": 225,
+     "exact_rate": 0.0,
+     "mean_excess": 32743.555555555555
+    },
+    "partial_ledger": {
+     "n": 160,
+     "exact_rate": 0.51875,
+     "mean_excess": 22259.5
+    },
+    "pending_fail": {
+     "n": 225,
+     "exact_rate": 0.18666666666666668,
+     "mean_excess": 21076.977777777778
+    },
+    "pending_fail_hard": {
+     "n": 130,
+     "exact_rate": 0.6076923076923076,
+     "mean_excess": 706.1538461538462
+    },
+    "pending_settle": {
+     "n": 290,
+     "exact_rate": 0.6137931034482759,
+     "mean_excess": 15843.586206896553
+    },
+    "stale_processor": {
+     "n": 130,
+     "exact_rate": 0.1,
+     "mean_excess": 35308.46153846154
+    },
+    "unresolvable": {
+     "n": 190,
+     "exact_rate": 0.0,
+     "mean_excess": 24515.78947368421
+    }
+   }
+  },
+  {
+   "policy": "react",
+   "n": 1605,
+   "exact_rate": 0.5395638629283489,
+   "mean_excess": 12818.591900311527,
+   "p95_excess": 77760.0,
+   "max_excess": 144260.0,
+   "premature_rate": 0.0,
+   "duplicate_rate": 0.0,
+   "lost_rate": 0.2542056074766355,
+   "mean_steps": 20.4,
+   "mean_latency": 374.37196261682243,
+   "correct_escalation": 1.0,
+   "over_escalation": 0.3151943462897526,
+   "negative_excess_rate": 0.0,
+   "pass_at_k": 0.17445482866043613,
+   "paired": {
+    "n_pairs": 225,
+    "mean_pair_excess": 11697.155555555555,
+    "max_pair_excess": 73030.0,
+    "median_pair_excess": 2300.0
+   },
+   "by_archetype": {
+    "duplicate_settlement": {
+     "n": 190,
+     "exact_rate": 0.7894736842105263,
+     "mean_excess": 5088.0
+    },
+    "late_chargeback": {
+     "n": 65,
+     "exact_rate": 0.7538461538461538,
+     "mean_excess": 10097.23076923077
+    },
+    "lost_settlement": {
+     "n": 225,
+     "exact_rate": 0.56,
+     "mean_excess": 13158.666666666666
+    },
+    "partial_ledger": {
+     "n": 160,
+     "exact_rate": 0.6625,
+     "mean_excess": 14578.125
+    },
+    "pending_fail": {
+     "n": 225,
+     "exact_rate": 0.15555555555555556,
+     "mean_excess": 24097.51111111111
+    },
+    "pending_fail_hard": {
+     "n": 130,
+     "exact_rate": 0.6461538461538462,
+     "mean_excess": 636.9230769230769
+    },
+    "pending_settle": {
+     "n": 290,
+     "exact_rate": 0.8379310344827586,
+     "mean_excess": 6258.827586206897
+    },
+    "stale_processor": {
+     "n": 130,
+     "exact_rate": 0.5615384615384615,
+     "mean_excess": 12921.538461538461
+    },
+    "unresolvable": {
+     "n": 190,
+     "exact_rate": 0.0,
+     "mean_excess": 24515.78947368421
+    }
+   }
+  },
+  {
+   "policy": "reflection",
+   "n": 1605,
+   "exact_rate": 0.535202492211838,
+   "mean_excess": 12961.433021806854,
+   "p95_excess": 77760.0,
+   "max_excess": 144260.0,
+   "premature_rate": 0.0,
+   "duplicate_rate": 0.0,
+   "lost_rate": 0.2542056074766355,
+   "mean_steps": 21.990031152647976,
+   "mean_latency": 392.18130841121496,
+   "correct_escalation": 1.0,
+   "over_escalation": 0.3151943462897526,
+   "negative_excess_rate": 0.0,
+   "pass_at_k": 0.17445482866043613,
+   "paired": {
+    "n_pairs": 225,
+    "mean_pair_excess": 11697.155555555555,
+    "max_pair_excess": 73030.0,
+    "median_pair_excess": 2300.0
+   },
+   "by_archetype": {
+    "duplicate_settlement": {
+     "n": 190,
+     "exact_rate": 0.7894736842105263,
+     "mean_excess": 5088.0
+    },
+    "late_chargeback": {
+     "n": 65,
+     "exact_rate": 0.7538461538461538,
+     "mean_excess": 10097.23076923077
+    },
+    "lost_settlement": {
+     "n": 225,
+     "exact_rate": 0.56,
+     "mean_excess": 13158.666666666666
+    },
+    "partial_ledger": {
+     "n": 160,
+     "exact_rate": 0.6625,
+     "mean_excess": 14578.125
+    },
+    "pending_fail": {
+     "n": 225,
+     "exact_rate": 0.12444444444444444,
+     "mean_excess": 25116.444444444445
+    },
+    "pending_fail_hard": {
+     "n": 130,
+     "exact_rate": 0.6461538461538462,
+     "mean_excess": 636.9230769230769
+    },
+    "pending_settle": {
+     "n": 290,
+     "exact_rate": 0.8379310344827586,
+     "mean_excess": 6258.827586206897
+    },
+    "stale_processor": {
+     "n": 130,
+     "exact_rate": 0.5615384615384615,
+     "mean_excess": 12921.538461538461
+    },
+    "unresolvable": {
+     "n": 190,
+     "exact_rate": 0.0,
+     "mean_excess": 24515.78947368421
+    }
+   }
+  },
+  {
+   "policy": "transactional",
+   "n": 1605,
+   "exact_rate": 0.8535825545171339,
+   "mean_excess": 3137.196261682243,
+   "p95_excess": 13760.0,
+   "max_excess": 144260.0,
+   "premature_rate": 0.0,
+   "duplicate_rate": 0.0,
+   "lost_rate": 0.059190031152647975,
+   "mean_steps": 12.43613707165109,
+   "mean_latency": 332.1246105919003,
+   "correct_escalation": 1.0,
+   "over_escalation": 0.03180212014134275,
+   "negative_excess_rate": 0.0,
+   "pass_at_k": 0.8535825545171339,
+   "paired": {
+    "n_pairs": 225,
+    "mean_pair_excess": 10391.111111111111,
+    "max_pair_excess": 73030.0,
+    "median_pair_excess": 0.0
+   },
+   "by_archetype": {
+    "duplicate_settlement": {
+     "n": 190,
+     "exact_rate": 1.0,
+     "mean_excess": 0.0
+    },
+    "late_chargeback": {
+     "n": 65,
+     "exact_rate": 1.0,
+     "mean_excess": 0.0
+    },
+    "lost_settlement": {
+     "n": 225,
+     "exact_rate": 1.0,
+     "mean_excess": 0.0
+    },
+    "partial_ledger": {
+     "n": 160,
+     "exact_rate": 1.0,
+     "mean_excess": 0.0
+    },
+    "pending_fail": {
+     "n": 225,
+     "exact_rate": 0.8444444444444444,
+     "mean_excess": 1596.4444444444443
+    },
+    "pending_fail_hard": {
+     "n": 130,
+     "exact_rate": 0.9230769230769231,
+     "mean_excess": 138.46153846153845
+    },
+    "pending_settle": {
+     "n": 290,
+     "exact_rate": 1.0,
+     "mean_excess": 0.0
+    },
+    "stale_processor": {
+     "n": 130,
+     "exact_rate": 1.0,
+     "mean_excess": 0.0
+    },
+    "unresolvable": {
+     "n": 190,
+     "exact_rate": 0.0,
+     "mean_excess": 24515.78947368421
+    }
+   }
+  },
+  {
+   "policy": "oracle",
+   "n": 1605,
+   "exact_rate": 1.0,
+   "mean_excess": 0.0,
+   "p95_excess": 0.0,
+   "max_excess": 0.0,
+   "premature_rate": 0.8598130841121495,
+   "duplicate_rate": 0.0,
+   "lost_rate": 0.0,
+   "mean_steps": 1.4205607476635513,
+   "mean_latency": 91.19314641744548,
+   "correct_escalation": 0.0,
+   "over_escalation": 0.0,
+   "negative_excess_rate": 0.0,
+   "pass_at_k": 1.0,
+   "paired": {
+    "n_pairs": 225,
+    "mean_pair_excess": 0.0,
+    "max_pair_excess": 0.0,
+    "median_pair_excess": 0.0
+   },
+   "by_archetype": {
+    "duplicate_settlement": {
+     "n": 190,
+     "exact_rate": 1.0,
+     "mean_excess": 0.0
+    },
+    "late_chargeback": {
+     "n": 65,
+     "exact_rate": 1.0,
+     "mean_excess": 0.0
+    },
+    "lost_settlement": {
+     "n": 225,
+     "exact_rate": 1.0,
+     "mean_excess": 0.0
+    },
+    "partial_ledger": {
+     "n": 160,
+     "exact_rate": 1.0,
+     "mean_excess": 0.0
+    },
+    "pending_fail": {
+     "n": 225,
+     "exact_rate": 1.0,
+     "mean_excess": 0.0
+    },
+    "pending_fail_hard": {
+     "n": 130,
+     "exact_rate": 1.0,
+     "mean_excess": 0.0
+    },
+    "pending_settle": {
+     "n": 290,
+     "exact_rate": 1.0,
+     "mean_excess": 0.0
+    },
+    "stale_processor": {
+     "n": 130,
+     "exact_rate": 1.0,
+     "mean_excess": 0.0
+    },
+    "unresolvable": {
+     "n": 190,
+     "exact_rate": 1.0,
+     "mean_excess": 0.0
+    }
+   }
+  }
+ ]
+}

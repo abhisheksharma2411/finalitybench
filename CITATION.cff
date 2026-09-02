@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use FinalityBench, please cite it as below."
+title: "FinalityBench: an effect-level benchmark for agent decisions under delayed and conflicting financial finality"
+abstract: "An executable benchmark in which a hidden canonical event log is projected into four operational systems - payment processor, double-entry ledger, ERP and bank feed - through independently faulted delivery streams, so that the systems temporarily disagree about the same order. Agents are graded on executed monetary effects rather than stated conclusions, and the corpus includes verified paired counterfactuals: task pairs whose observations are identical at the decision instant and whose correct actions are opposite."
+type: software
+authors:
+  - family-names: Sharma
+    given-names: Abhishek
+    email: abhicse24@gmail.com
+    orcid: "https://orcid.org/0009-0007-1103-2103"
+    affiliation: "IEEE Senior Member"
+version: 1.0.0
+date-released: 2026-09-02
+license: MIT
+repository-code: "https://github.com/abhisheksharma2411/finalitybench"
+url: "https://abhisharma.co.in"
+keywords:
+  - agent benchmark
+  - payment systems
+  - eventual consistency
+  - idempotency
+  - irreversible actions
+  - effect-level evaluation
+  - event sourcing
+  - paired counterfactuals

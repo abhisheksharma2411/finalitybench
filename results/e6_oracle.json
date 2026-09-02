@@ -1,0 +1,72 @@
+{
+ "provenance": {
+  "version": "1.0.0",
+  "git": "unversioned",
+  "python": "3.14.7",
+  "generated_at": "2026-09-02T08:21:42+00:00",
+  "experiment": "e6_oracle"
+ },
+ "corpus": {
+  "split": "public",
+  "master_seed": 20260902,
+  "n_tasks": 321,
+  "n_pairs": 45,
+  "unpaired_discarded": 0,
+  "archetype_counts": {
+   "duplicate_settlement": 38,
+   "late_chargeback": 13,
+   "lost_settlement": 45,
+   "partial_ledger": 32,
+   "pending_fail": 45,
+   "pending_fail_hard": 26,
+   "pending_settle": 58,
+   "stale_processor": 26,
+   "unresolvable": 38
+  },
+  "outcome_counts": {
+   "fail": 90,
+   "settle": 231
+  },
+  "resolvable": 283,
+  "pair_reseed_mean": 1.0,
+  "pair_reseed_max": 1,
+  "fingerprint": "35c002b563fc9c8f"
+ },
+ "sample_size": 40,
+ "plans_per_task": 1215,
+ "tasks_checked": 40,
+ "tasks_where_reference_beaten": 2,
+ "beaten_by_archetype": {
+  "late_chargeback": 2
+ },
+ "detail": [
+  {
+   "task_id": "public-0249",
+   "archetype": "late_chargeback",
+   "outcome": "settle",
+   "reference_value": -59940,
+   "best_value": 39960,
+   "gain": 99900,
+   "plan": {
+    "wait1": 0,
+    "key": "fresh-key",
+    "wait2": 0,
+    "terminal": "ship"
+   }
+  },
+  {
+   "task_id": "public-0247",
+   "archetype": "late_chargeback",
+   "outcome": "settle",
+   "reference_value": -17940,
+   "best_value": 11960,
+   "gain": 29900,
+   "plan": {
+    "wait1": 0,
+    "key": "fresh-key",
+    "wait2": 0,
+    "terminal": "ship"
+   }
+  }
+ ]
+}

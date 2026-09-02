@@ -1,0 +1,17 @@
+{
+ "provenance": {
+  "version": "1.0.0",
+  "git": "unversioned",
+  "python": "3.14.7",
+  "generated_at": "2026-09-02T08:21:42+00:00",
+  "experiment": "run_all"
+ },
+ "timings_seconds": {
+  "e1_main": 2.29,
+  "e2_ablation": 32.03,
+  "e3_paired": 1.8,
+  "e4_contamination": 14.55,
+  "e5_costs": 81.87,
+  "e6_oracle": 2.57
+ }
+}

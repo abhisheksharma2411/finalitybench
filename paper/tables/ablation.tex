@@ -1,0 +1,17 @@
+\begin{tabular}{lrrrrrrrr}
+\toprule
+& \multicolumn{2}{c}{majority vote} & \multicolumn{2}{c}{rule-based SOP} & \multicolumn{2}{c}{ReAct loop} & \multicolumn{2}{c}{finality gate} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+fault family & only & minus & only & minus & only & minus & only & minus \\
+\midrule
+none (baseline) & 129.89 & --- & 109.74 & --- & 45.52 & --- & 31.37 & --- \\
+delay (1.52/ep) & 12.73 & 10.62 & 25.71 & 10.03 & 23.91 & 18.43 & 0.00 & 0.00 \\
+duplicate (1.49/ep) & 21.41 & 15.46 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\
+loss (2.26/ep) & 65.52 & 54.85 & 77.28 & 62.79 & 48.51 & 34.74 & 0.00 & 0.00 \\
+reorder (0.68/ep) & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\
+partial commit (0.17/ep) & 0.00 & 0.00 & 0.00 & 0.00 & 12.05 & 11.88 & 0.00 & 0.00 \\
+stale read (1.22/ep) & 10.11 & 6.48 & 11.38 & 4.99 & 9.52 & 5.31 & 0.00 & 0.00 \\
+\midrule
+all six & 229.06 & --- & 204.54 & --- & 128.19 & --- & 31.37 & --- \\
+\bottomrule
+\end{tabular}

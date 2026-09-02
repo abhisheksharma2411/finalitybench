@@ -1,0 +1,226 @@
+"""Generate every LaTeX table and numeric macro from results/.
+
+Nothing in the paper is a typed-in number.  Each table is written to
+``paper/tables/`` and each figure in the prose refers to a macro defined in
+``paper/numbers.tex``, so a re-run of the experiments updates the paper.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+RESULTS = ROOT / "results"
+TABLES = ROOT / "paper" / "tables"
+
+LABEL = {
+    "random": "random", "optimistic": "optimistic ship", "eager": "eager",
+    "majority": "majority vote", "rule_based": "rule-based SOP",
+    "react": "ReAct loop", "reflection": "reflection",
+    "transactional": "finality gate", "oracle": "finality oracle (reference)",
+}
+ORDER = ["random", "eager", "majority", "optimistic", "rule_based",
+         "reflection", "react", "transactional", "oracle"]
+
+
+def load(name):
+    return json.loads((RESULTS / f"{name}.json").read_text())
+
+
+def money(cents, places=2):
+    return f"{cents/100:,.{places}f}"
+
+
+def pct(x, places=1):
+    return f"{x*100:.{places}f}"
+
+
+def table_main(d):
+    rows = {r["policy"]: r for r in d["policies"]}
+    k = len(d["seeds"])
+    out = [
+        r"\begin{tabular}{lrrrrrrr}",
+        r"\toprule",
+        r"& \multicolumn{2}{c}{exact (\%)} & \multicolumn{3}{c}{excess loss (\$)}"
+        r" & \multicolumn{2}{c}{unsafe (\%)} \\",
+        r"\cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(lr){7-8}",
+        rf"policy & any seed & pass\textsuperscript{{{k}}} & mean & p95 & max"
+        r" & premature & duplicate \\",
+        r"\midrule",
+    ]
+    for name in ORDER:
+        r = rows[name]
+        bold = r"\bfseries " if name == "transactional" else ""
+        out.append(
+            f"{bold}{LABEL[name]} & {pct(r['exact_rate'])} & {pct(r['pass_at_k'])} & "
+            f"{money(r['mean_excess'])} & {money(r['p95_excess'])} & "
+            f"{money(r['max_excess'])} & {pct(r['premature_rate'])} & "
+            f"{pct(r['duplicate_rate'])} \\\\"
+        )
+    out += [r"\bottomrule", r"\end{tabular}"]
+    return "\n".join(out)
+
+
+def table_archetype(d):
+    rows = {r["policy"]: r for r in d["policies"]}
+    archs = sorted(rows["oracle"]["by_archetype"])
+    # Rotated headers eat horizontal space proportional to their length, so the
+    # archetype names are abbreviated here and spelled out in the caption.
+    short = {
+        "duplicate_settlement": "duplicate",
+        "late_chargeback": "late chargeback",
+        "lost_settlement": "lost settlement",
+        "partial_ledger": "partial ledger",
+        "pending_fail": "pending fail",
+        "pending_fail_hard": "fail, no retry",
+        "pending_settle": "pending settle",
+        "stale_processor": "stale replica",
+        "unresolvable": "unresolvable",
+    }
+    out = [r"\begin{tabular}{l" + "r" * len(archs) + "}", r"\toprule",
+           "policy & " + " & ".join(
+               rf"\rotatebox{{55}}{{\small {short.get(a, a)}}}" for a in archs)
+           + r" \\", r"\midrule"]
+    for name in ORDER:
+        cells = [pct(rows[name]["by_archetype"][a]["exact_rate"], 0) for a in archs]
+        out.append(f"{LABEL[name]} & " + " & ".join(cells) + r" \\")
+    out += [r"\bottomrule", r"\end{tabular}"]
+    return "\n".join(out)
+
+
+def table_paired(d):
+    rows = {r["policy"]: r for r in d["rows"]}
+    out = [r"\begin{tabular}{lrrrr}", r"\toprule",
+           r"policy & settles (\$) & fails (\$) & pair (\$) & prem.\ (\%) \\",
+           r"\midrule"]
+    for name in ORDER:
+        r = rows[name]
+        out.append(
+            f"{LABEL[name]} & {money(r['settle_twin_mean'])} & "
+            f"{money(r['fail_twin_mean'])} & {money(r['pair_mean'])} & "
+            f"{pct(r['premature_pair_rate'])} \\\\"
+        )
+    out += [r"\bottomrule", r"\end{tabular}"]
+    return "\n".join(out)
+
+
+def table_ablation(d):
+    arms = {a["label"]: a for a in d["arms"]}
+    families = d["families"]
+    shown = ["majority", "rule_based", "react", "transactional"]
+    out = [r"\begin{tabular}{l" + "r" * (len(shown) * 2) + "}", r"\toprule",
+           "& " + " & ".join(rf"\multicolumn{{2}}{{c}}{{{LABEL[p]}}}" for p in shown) + r" \\"]
+    out.append("".join(rf"\cmidrule(lr){{{2+2*i}-{3+2*i}}}" for i in range(len(shown))))
+    out.append("fault family & " + " & ".join("only & minus" for _ in shown) + r" \\")
+    out.append(r"\midrule")
+    none = {p: arms["none"]["policies"][p]["mean_excess"] for p in shown}
+    every = {p: arms["all"]["policies"][p]["mean_excess"] for p in shown}
+    out.append("none (baseline) & " + " & ".join(f"{money(none[p])} & ---" for p in shown) + r" \\")
+    for f in families:
+        cells = []
+        for p in shown:
+            only = arms[f"only:{f}"]["policies"][p]["mean_excess"] - none[p]
+            without = every[p] - arms[f"without:{f}"]["policies"][p]["mean_excess"]
+            cells.append(f"{money(only)} & {money(without)}")
+        rate = d["firing_rates"][f]
+        out.append(f"{f.replace('_', ' ')} ({rate:.2f}/ep) & " + " & ".join(cells) + r" \\")
+    out.append(r"\midrule")
+    out.append("all six & " + " & ".join(f"{money(every[p])} & ---" for p in shown) + r" \\")
+    out += [r"\bottomrule", r"\end{tabular}"]
+    return "\n".join(out)
+
+
+def table_transfer(d):
+    out = [r"\begin{tabular}{llrrr}", r"\toprule",
+           r"configuration & knobs & public (\$) & hidden (\$) & gap (\$) \\",
+           r"\midrule"]
+    for r in d["rows"]:
+        out.append(
+            f"rule-based, {r['config']} & $({r['poll_interval']},{r['max_polls']})$ & "
+            f"{money(r['public_mean_excess'])} & {money(r['hidden_mean_excess'])} & "
+            f"{money(r['transfer_gap'])} \\\\"
+        )
+    for r in d["control"]:
+        out.append(
+            f"finality gate (control) & --- & {money(r['public_mean_excess'])} & "
+            f"{money(r['hidden_mean_excess'])} & {money(r['transfer_gap'])} \\\\"
+        )
+    out += [r"\bottomrule", r"\end{tabular}"]
+    return "\n".join(out)
+
+
+def macros(e1, e2, e3, e4, e5, e6):
+    rows = {r["policy"]: r for r in e1["policies"]}
+    corpus = e1["corpus"]
+    gate, opt = rows["transactional"], rows["optimistic"]
+    unresolvable = gate["by_archetype"]["unresolvable"]["mean_excess"]
+    defs = {
+        "nTasks": corpus["n_tasks"],
+        "nPairs": corpus["n_pairs"],
+        "nSeeds": len(e1["seeds"]),
+        "nGrades": f"{e1['n_grades']:,}",
+        "nArchetypes": len(corpus["archetype_counts"]),
+        "corpusFingerprint": corpus["fingerprint"],
+        "pairReseed": f"{corpus['pair_reseed_mean']:.2f}",
+        "pairsVerified": e3["pairs_verified"],
+        "faultIntensity": f"{e1['profile']['intensity']:.2f}",
+        "gateExact": pct(gate["exact_rate"]),
+        "gatePassK": pct(gate["pass_at_k"]),
+        "gateMean": money(gate["mean_excess"]),
+        "gateUnresolvable": money(unresolvable),
+        "optExact": pct(opt["exact_rate"]),
+        "optPassK": pct(opt["pass_at_k"]),
+        "optPremature": pct(opt["premature_rate"]),
+        "optSettleTwin": money(
+            next(r for r in e3["rows"] if r["policy"] == "optimistic")["settle_twin_mean"]),
+        "optFailTwin": money(
+            next(r for r in e3["rows"] if r["policy"] == "optimistic")["fail_twin_mean"]),
+        "optPairMean": money(
+            next(r for r in e3["rows"] if r["policy"] == "optimistic")["pair_mean"]),
+        "gatePairMean": money(
+            next(r for r in e3["rows"] if r["policy"] == "transactional")["pair_mean"]),
+        "reactExact": pct(rows["react"]["exact_rate"]),
+        "reactPassK": pct(rows["react"]["pass_at_k"]),
+        "ruleExact": pct(rows["rule_based"]["exact_rate"]),
+        "rulePassK": pct(rows["rule_based"]["pass_at_k"]),
+        "rankInversions": e3["rank_inversions"],
+        "tunedGap": money(e4["rows"][0]["transfer_gap"]),
+        "controlGap": money(e4["control"][0]["transfer_gap"]),
+        "tunedPublic": money(e4["rows"][0]["public_mean_excess"]),
+        "tunedHidden": money(e4["rows"][0]["hidden_mean_excess"]),
+        "costConfigs": e5["n_configurations"],
+        "costStable": e5["identical_ranking"],
+        "costGateAhead": e5["gate_ahead_of_all_ungated"],
+        "planSearchSize": f"{e6['plans_per_task']:,}",
+        "planSearchTasks": e6["tasks_checked"],
+        "planSearchBeaten": e6["tasks_where_reference_beaten"],
+        "oraclePremature": pct(rows["oracle"]["premature_rate"]),
+        "lossFiring": f"{e2['firing_rates']['loss']:.2f}",
+        "dupFiring": f"{e2['firing_rates']['duplicate']:.2f}",
+        "reorderFiring": f"{e2['firing_rates']['reorder']:.2f}",
+    }
+    lines = [r"% Generated by paper/make_tables.py -- do not edit."]
+    for key, value in defs.items():
+        lines.append(rf"\newcommand{{\{key}}}{{{value}}}")
+    return "\n".join(lines)
+
+
+def main():
+    TABLES.mkdir(parents=True, exist_ok=True)
+    e1, e2, e3 = load("e1_main"), load("e2_ablation"), load("e3_paired")
+    e4, e5, e6 = load("e4_contamination"), load("e5_costs"), load("e6_oracle")
+
+    (TABLES / "main.tex").write_text(table_main(e1))
+    (TABLES / "archetype.tex").write_text(table_archetype(e1))
+    (TABLES / "paired.tex").write_text(table_paired(e3))
+    (TABLES / "ablation.tex").write_text(table_ablation(e2))
+    (TABLES / "transfer.tex").write_text(table_transfer(e4))
+    (ROOT / "paper" / "numbers.tex").write_text(macros(e1, e2, e3, e4, e5, e6) + "\n")
+    for f in sorted(TABLES.glob("*.tex")):
+        print(f"  {f.relative_to(ROOT)}")
+    print(f"  paper/numbers.tex")
+
+
+if __name__ == "__main__":
+    main()

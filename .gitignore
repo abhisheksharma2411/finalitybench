@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# LaTeX build products; the PDF itself is committed.
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.blg
+paper/*.bbl
+paper/arxiv/
+paper/finalitybench-arxiv-verified.pdf
+
+# The JSONL fallback store is a local artifact; results/*.json is committed.
+results/store/

@@ -1,0 +1,15 @@
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+policy & \rotatebox{55}{\small duplicate} & \rotatebox{55}{\small late chargeback} & \rotatebox{55}{\small lost settlement} & \rotatebox{55}{\small partial ledger} & \rotatebox{55}{\small pending fail} & \rotatebox{55}{\small fail, no retry} & \rotatebox{55}{\small pending settle} & \rotatebox{55}{\small stale replica} & \rotatebox{55}{\small unresolvable} \\
+\midrule
+random & 21 & 38 & 33 & 31 & 4 & 38 & 26 & 8 & 37 \\
+eager & 0 & 0 & 0 & 0 & 0 & 100 & 0 & 0 & 50 \\
+majority vote & 27 & 35 & 0 & 46 & 0 & 100 & 44 & 28 & 50 \\
+optimistic ship & 85 & 88 & 89 & 88 & 0 & 35 & 86 & 81 & 50 \\
+rule-based SOP & 59 & 58 & 0 & 52 & 19 & 61 & 61 & 10 & 0 \\
+reflection & 79 & 75 & 56 & 66 & 12 & 65 & 84 & 56 & 0 \\
+ReAct loop & 79 & 75 & 56 & 66 & 16 & 65 & 84 & 56 & 0 \\
+finality gate & 100 & 100 & 100 & 100 & 84 & 92 & 100 & 100 & 0 \\
+finality oracle (reference) & 100 & 100 & 100 & 100 & 100 & 100 & 100 & 100 & 100 \\
+\bottomrule
+\end{tabular}

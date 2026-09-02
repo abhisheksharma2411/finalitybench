@@ -1,0 +1,1309 @@
+{
+ "provenance": {
+  "version": "1.0.0",
+  "git": "unversioned",
+  "python": "3.14.7",
+  "generated_at": "2026-09-02T08:21:39+00:00",
+  "experiment": "e5_costs"
+ },
+ "baseline": {
+  "cogs_rate": 0.6,
+  "dispute_cost": 2500,
+  "escalation_cost": 1800,
+  "order": [
+   "oracle",
+   "transactional",
+   "react",
+   "reflection",
+   "optimistic",
+   "rule_based",
+   "majority",
+   "random",
+   "eager"
+  ]
+ },
+ "grid": {
+  "cogs_rates": [
+   0.4,
+   0.5,
+   0.6,
+   0.7,
+   0.8
+  ],
+  "dispute_costs": [
+   1000,
+   2500,
+   5000
+  ],
+  "escalation_costs": [
+   600,
+   1800,
+   3600
+  ]
+ },
+ "n_configurations": 45,
+ "identical_ranking": 20,
+ "gate_ahead_of_all_ungated": 45,
+ "rows": [
+  {
+   "cogs_rate": 0.4,
+   "dispute_cost": 1000,
+   "escalation_cost": 600,
+   "order": [
+    "oracle",
+    "transactional",
+    "optimistic",
+    "react",
+    "reflection",
+    "rule_based",
+    "majority",
+    "random",
+    "eager"
+   ],
+   "matches_baseline": false,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 4244.102803738318,
+    "optimistic": 17064.679127725856,
+    "react": 18065.008722741433,
+    "reflection": 18267.27663551402,
+    "rule_based": 29108.02492211838,
+    "majority": 33443.504672897194,
+    "random": 34387.35202492212,
+    "eager": 44336.90031152648
+   }
+  },
+  {
+   "cogs_rate": 0.4,
+   "dispute_cost": 1000,
+   "escalation_cost": 1800,
+   "order": [
+    "oracle",
+    "transactional",
+    "optimistic",
+    "react",
+    "reflection",
+    "rule_based",
+    "majority",
+    "random",
+    "eager"
+   ],
+   "matches_baseline": false,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 4419.803738317757,
+    "optimistic": 17064.679127725856,
+    "react": 18540.522741433022,
+    "reflection": 18742.790654205608,
+    "rule_based": 29840.73520249221,
+    "majority": 33443.504672897194,
+    "random": 34787.35202492212,
+    "eager": 44336.90031152648
+   }
+  },
+  {
+   "cogs_rate": 0.4,
+   "dispute_cost": 1000,
+   "escalation_cost": 3600,
+   "order": [
+    "oracle",
+    "transactional",
+    "optimistic",
+    "react",
+    "reflection",
+    "rule_based",
+    "majority",
+    "random",
+    "eager"
+   ],
+   "matches_baseline": false,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 4683.355140186916,
+    "optimistic": 17064.679127725856,
+    "react": 19253.793769470405,
+    "reflection": 19456.06168224299,
+    "rule_based": 30939.80062305296,
+    "majority": 33443.504672897194,
+    "random": 35387.35202492212,
+    "eager": 44336.90031152648
+   }
+  },
+  {
+   "cogs_rate": 0.4,
+   "dispute_cost": 2500,
+   "escalation_cost": 600,
+   "order": [
+    "oracle",
+    "transactional",
+    "optimistic",
+    "react",
+    "reflection",
+    "rule_based",
+    "majority",
+    "random",
+    "eager"
+   ],
+   "matches_baseline": false,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 4328.214953271028,
+    "optimistic": 17228.230529595017,
+    "react": 18245.382554517135,
+    "reflection": 18454.192523364487,
+    "rule_based": 29266.903426791276,
+    "majority": 34135.09345794393,
+    "random": 34859.314641744546,
+    "eager": 45355.59190031153
+   }
+  },
+  {
+   "cogs_rate": 0.4,
+   "dispute_cost": 2500,
+   "escalation_cost": 1800,
+   "order": [
+    "oracle",
+    "transactional",
+    "optimistic",
+    "react",
+    "reflection",
+    "rule_based",
+    "majority",
+    "random",
+    "eager"
+   ],
+   "matches_baseline": false,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 4503.915887850468,
+    "optimistic": 17228.230529595017,
+    "react": 18720.896573208724,
+    "reflection": 18929.706542056076,
+    "rule_based": 29999.61370716511,
+    "majority": 34135.09345794393,
+    "random": 35259.314641744546,
+    "eager": 45355.59190031153
+   }
+  },
+  {
+   "cogs_rate": 0.4,
+   "dispute_cost": 2500,
+   "escalation_cost": 3600,
+   "order": [
+    "oracle",
+    "transactional",
+    "optimistic",
+    "react",
+    "reflection",
+    "rule_based",
+    "majority",
+    "random",
+    "eager"
+   ],
+   "matches_baseline": false,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 4767.467289719626,
+    "optimistic": 17228.230529595017,
+    "react": 19434.167601246107,
+    "reflection": 19642.97757009346,
+    "rule_based": 31098.679127725856,
+    "majority": 34135.09345794393,
+    "random": 35859.314641744546,
+    "eager": 45355.59190031153
+   }
+  },
+  {
+   "cogs_rate": 0.4,
+   "dispute_cost": 5000,
+   "escalation_cost": 600,
+   "order": [
+    "oracle",
+    "transactional",
+    "optimistic",
+    "react",
+    "reflection",
+    "rule_based",
+    "majority",
+    "random",
+    "eager"
+   ],
+   "matches_baseline": false,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 4468.401869158878,
+    "optimistic": 17500.816199376946,
+    "react": 18546.005607476636,
+    "reflection": 18765.719003115264,
+    "rule_based": 29531.70093457944,
+    "majority": 35287.74143302181,
+    "random": 35645.91900311527,
+    "eager": 47053.411214953274
+   }
+  },
+  {
+   "cogs_rate": 0.4,
+   "dispute_cost": 5000,
+   "escalation_cost": 1800,
+   "order": [
+    "oracle",
+    "transactional",
+    "optimistic",
+    "react",
+    "reflection",
+    "rule_based",
+    "majority",
+    "random",
+    "eager"
+   ],
+   "matches_baseline": false,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 4644.102803738318,
+    "optimistic": 17500.816199376946,
+    "react": 19021.519626168225,
+    "reflection": 19241.233021806853,
+    "rule_based": 30264.41121495327,
+    "majority": 35287.74143302181,
+    "random": 36045.91900311527,
+    "eager": 47053.411214953274
+   }
+  },
+  {
+   "cogs_rate": 0.4,
+   "dispute_cost": 5000,
+   "escalation_cost": 3600,
+   "order": [
+    "oracle",
+    "transactional",
+    "optimistic",
+    "react",
+    "reflection",
+    "rule_based",
+    "majority",
+    "random",
+    "eager"
+   ],
+   "matches_baseline": false,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 4907.654205607477,
+    "optimistic": 17500.816199376946,
+    "react": 19734.790654205608,
+    "reflection": 19954.504049844236,
+    "rule_based": 31363.47663551402,
+    "majority": 35287.74143302181,
+    "random": 36645.91900311527,
+    "eager": 47053.411214953274
+   }
+  },
+  {
+   "cogs_rate": 0.5,
+   "dispute_cost": 1000,
+   "escalation_cost": 600,
+   "order": [
+    "oracle",
+    "transactional",
+    "react",
+    "reflection",
+    "optimistic",
+    "rule_based",
+    "majority",
+    "random",
+    "eager"
+   ],
+   "matches_baseline": true,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 3560.7383177570096,
+    "react": 15113.834267912773,
+    "reflection": 15283.117757009346,
+    "optimistic": 16630.993769470406,
+    "rule_based": 24335.389408099687,
+    "majority": 27828.844236760124,
+    "random": 29386.230529595017,
+    "eager": 36601.01246105919
+   }
+  },
+  {
+   "cogs_rate": 0.5,
+   "dispute_cost": 1000,
+   "escalation_cost": 1800,
+   "order": [
+    "oracle",
+    "transactional",
+    "react",
+    "reflection",
+    "optimistic",
+    "rule_based",
+    "majority",
+    "random",
+    "eager"
+   ],
+   "matches_baseline": true,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 3736.4392523364486,
+    "react": 15589.348286604361,
+    "reflection": 15758.631775700935,
+    "optimistic": 16630.993769470406,
+    "rule_based": 25068.09968847352,
+    "majority": 27828.844236760124,
+    "random": 29786.230529595017,
+    "eager": 36601.01246105919
+   }
+  },
+  {
+   "cogs_rate": 0.5,
+   "dispute_cost": 1000,
+   "escalation_cost": 3600,
+   "order": [
+    "oracle",
+    "transactional",
+    "react",
+    "reflection",
+    "optimistic",
+    "rule_based",
+    "majority",
+    "random",
+    "eager"
+   ],
+   "matches_baseline": true,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 3999.9906542056074,
+    "react": 16302.619314641744,
+    "reflection": 16471.902803738318,
+    "optimistic": 16630.993769470406,
+    "rule_based": 26167.165109034268,
+    "majority": 27828.844236760124,
+    "random": 30386.230529595017,
+    "eager": 36601.01246105919
+   }
+  },
+  {
+   "cogs_rate": 0.5,
+   "dispute_cost": 2500,
+   "escalation_cost": 600,
+   "order": [
+    "oracle",
+    "transactional",
+    "react",
+    "reflection",
+    "optimistic",
+    "rule_based",
+    "majority",
+    "random",
+    "eager"
+   ],
+   "matches_baseline": true,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 3644.8504672897197,
+    "react": 15294.208099688474,
+    "reflection": 15470.033644859814,
+    "optimistic": 16794.545171339563,
+    "rule_based": 24494.267912772586,
+    "majority": 28520.433021806854,
+    "random": 29858.193146417445,
+    "eager": 37619.70404984424
+   }
+  },
+  {
+   "cogs_rate": 0.5,
+   "dispute_cost": 2500,
+   "escalation_cost": 1800,
+   "order": [
+    "oracle",
+    "transactional",
+    "react",
+    "reflection",
+    "optimistic",
+    "rule_based",
+    "majority",
+    "random",
+    "eager"
+   ],
+   "matches_baseline": true,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 3820.551401869159,
+    "react": 15769.722118380063,
+    "reflection": 15945.547663551402,
+    "optimistic": 16794.545171339563,
+    "rule_based": 25226.978193146417,
+    "majority": 28520.433021806854,
+    "random": 30258.193146417445,
+    "eager": 37619.70404984424
+   }
+  },
+  {
+   "cogs_rate": 0.5,
+   "dispute_cost": 2500,
+   "escalation_cost": 3600,
+   "order": [
+    "oracle",
+    "transactional",
+    "react",
+    "reflection",
+    "optimistic",
+    "rule_based",
+    "majority",
+    "random",
+    "eager"
+   ],
+   "matches_baseline": true,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 4084.1028037383176,
+    "react": 16482.993146417444,
+    "reflection": 16658.818691588785,
+    "optimistic": 16794.545171339563,
+    "rule_based": 26326.043613707167,
+    "majority": 28520.433021806854,
+    "random": 30858.193146417445,
+    "eager": 37619.70404984424
+   }
+  },
+  {
+   "cogs_rate": 0.5,
+   "dispute_cost": 5000,
+   "escalation_cost": 600,
+   "order": [
+    "oracle",
+    "transactional",
+    "react",
+    "reflection",
+    "optimistic",
+    "rule_based",
+    "majority",
+    "random",
+    "eager"
+   ],
+   "matches_baseline": true,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 3785.03738317757,
+    "react": 15594.831152647976,
+    "reflection": 15781.560124610593,
+    "optimistic": 17067.130841121496,
+    "rule_based": 24759.065420560746,
+    "majority": 29673.080996884735,
+    "random": 30644.797507788164,
+    "eager": 39317.52336448598
+   }
+  },
+  {
+   "cogs_rate": 0.5,
+   "dispute_cost": 5000,
+   "escalation_cost": 1800,
+   "order": [
+    "oracle",
+    "transactional",
+    "react",
+    "reflection",
+    "optimistic",
+    "rule_based",
+    "majority",
+    "random",
+    "eager"
+   ],
+   "matches_baseline": true,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 3960.7383177570096,
+    "react": 16070.345171339564,
+    "reflection": 16257.074143302181,
+    "optimistic": 17067.130841121496,
+    "rule_based": 25491.77570093458,
+    "majority": 29673.080996884735,
+    "random": 31044.797507788164,
+    "eager": 39317.52336448598
+   }
+  },
+  {
+   "cogs_rate": 0.5,
+   "dispute_cost": 5000,
+   "escalation_cost": 3600,
+   "order": [
+    "oracle",
+    "transactional",
+    "react",
+    "reflection",
+    "optimistic",
+    "rule_based",
+    "majority",
+    "random",
+    "eager"
+   ],
+   "matches_baseline": true,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 4224.289719626168,
+    "react": 16783.616199376946,
+    "reflection": 16970.345171339563,
+    "optimistic": 17067.130841121496,
+    "rule_based": 26590.841121495327,
+    "majority": 29673.080996884735,
+    "random": 31644.797507788164,
+    "eager": 39317.52336448598
+   }
+  },
+  {
+   "cogs_rate": 0.6,
+   "dispute_cost": 1000,
+   "escalation_cost": 600,
+   "order": [
+    "oracle",
+    "transactional",
+    "react",
+    "reflection",
+    "optimistic",
+    "rule_based",
+    "majority",
+    "random",
+    "eager"
+   ],
+   "matches_baseline": true,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 2877.3831775700933,
+    "react": 12162.704049844237,
+    "reflection": 12299.003115264797,
+    "optimistic": 16197.31277258567,
+    "rule_based": 19562.816199376946,
+    "majority": 22214.25295950156,
+    "random": 24385.168224299065,
+    "eager": 28865.208722741434
+   }
+  },
+  {
+   "cogs_rate": 0.6,
+   "dispute_cost": 1000,
+   "escalation_cost": 1800,
+   "order": [
+    "oracle",
+    "transactional",
+    "react",
+    "reflection",
+    "optimistic",
+    "rule_based",
+    "majority",
+    "random",
+    "eager"
+   ],
+   "matches_baseline": true,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 3053.0841121495328,
+    "react": 12638.218068535825,
+    "reflection": 12774.517133956386,
+    "optimistic": 16197.31277258567,
+    "rule_based": 20295.526479750777,
+    "majority": 22214.25295950156,
+    "random": 24785.168224299065,
+    "eager": 28865.208722741434
+   }
+  },
+  {
+   "cogs_rate": 0.6,
+   "dispute_cost": 1000,
+   "escalation_cost": 3600,
+   "order": [
+    "oracle",
+    "transactional",
+    "react",
+    "reflection",
+    "optimistic",
+    "rule_based",
+    "majority",
+    "random",
+    "eager"
+   ],
+   "matches_baseline": true,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 3316.6355140186915,
+    "react": 13351.489096573208,
+    "reflection": 13487.788161993769,
+    "optimistic": 16197.31277258567,
+    "rule_based": 21394.591900311527,
+    "majority": 22214.25295950156,
+    "random": 25385.168224299065,
+    "eager": 28865.208722741434
+   }
+  },
+  {
+   "cogs_rate": 0.6,
+   "dispute_cost": 2500,
+   "escalation_cost": 600,
+   "order": [
+    "oracle",
+    "transactional",
+    "react",
+    "reflection",
+    "optimistic",
+    "rule_based",
+    "majority",
+    "random",
+    "eager"
+   ],
+   "matches_baseline": true,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 2961.495327102804,
+    "react": 12343.077881619938,
+    "reflection": 12485.919003115265,
+    "optimistic": 16360.86417445483,
+    "rule_based": 19721.694704049845,
+    "majority": 22905.84174454829,
+    "random": 24857.130841121496,
+    "eager": 29883.90031152648
+   }
+  },
+  {
+   "cogs_rate": 0.6,
+   "dispute_cost": 2500,
+   "escalation_cost": 1800,
+   "order": [
+    "oracle",
+    "transactional",
+    "react",
+    "reflection",
+    "optimistic",
+    "rule_based",
+    "majority",
+    "random",
+    "eager"
+   ],
+   "matches_baseline": true,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 3137.196261682243,
+    "react": 12818.591900311527,
+    "reflection": 12961.433021806854,
+    "optimistic": 16360.86417445483,
+    "rule_based": 20454.404984423676,
+    "majority": 22905.84174454829,
+    "random": 25257.130841121496,
+    "eager": 29883.90031152648
+   }
+  },
+  {
+   "cogs_rate": 0.6,
+   "dispute_cost": 2500,
+   "escalation_cost": 3600,
+   "order": [
+    "oracle",
+    "transactional",
+    "react",
+    "reflection",
+    "optimistic",
+    "rule_based",
+    "majority",
+    "random",
+    "eager"
+   ],
+   "matches_baseline": true,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 3400.7476635514017,
+    "react": 13531.86292834891,
+    "reflection": 13674.704049844237,
+    "optimistic": 16360.86417445483,
+    "rule_based": 21553.470404984422,
+    "majority": 22905.84174454829,
+    "random": 25857.130841121496,
+    "eager": 29883.90031152648
+   }
+  },
+  {
+   "cogs_rate": 0.6,
+   "dispute_cost": 5000,
+   "escalation_cost": 600,
+   "order": [
+    "oracle",
+    "transactional",
+    "react",
+    "reflection",
+    "optimistic",
+    "rule_based",
+    "majority",
+    "random",
+    "eager"
+   ],
+   "matches_baseline": true,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 3101.6822429906542,
+    "react": 12643.70093457944,
+    "reflection": 12797.445482866044,
+    "optimistic": 16633.44984423676,
+    "rule_based": 19986.492211838005,
+    "majority": 24058.48971962617,
+    "random": 25643.73520249221,
+    "eager": 31581.719626168226
+   }
+  },
+  {
+   "cogs_rate": 0.6,
+   "dispute_cost": 5000,
+   "escalation_cost": 1800,
+   "order": [
+    "oracle",
+    "transactional",
+    "react",
+    "reflection",
+    "optimistic",
+    "rule_based",
+    "majority",
+    "random",
+    "eager"
+   ],
+   "matches_baseline": true,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 3277.3831775700933,
+    "react": 13119.214953271028,
+    "reflection": 13272.959501557632,
+    "optimistic": 16633.44984423676,
+    "rule_based": 20719.202492211836,
+    "majority": 24058.48971962617,
+    "random": 26043.73520249221,
+    "eager": 31581.719626168226
+   }
+  },
+  {
+   "cogs_rate": 0.6,
+   "dispute_cost": 5000,
+   "escalation_cost": 3600,
+   "order": [
+    "oracle",
+    "transactional",
+    "react",
+    "reflection",
+    "optimistic",
+    "rule_based",
+    "majority",
+    "random",
+    "eager"
+   ],
+   "matches_baseline": true,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 3540.9345794392525,
+    "react": 13832.485981308411,
+    "reflection": 13986.230529595015,
+    "optimistic": 16633.44984423676,
+    "rule_based": 21818.267912772586,
+    "majority": 24058.48971962617,
+    "random": 26643.73520249221,
+    "eager": 31581.719626168226
+   }
+  },
+  {
+   "cogs_rate": 0.7,
+   "dispute_cost": 1000,
+   "escalation_cost": 600,
+   "order": [
+    "oracle",
+    "transactional",
+    "react",
+    "reflection",
+    "rule_based",
+    "optimistic",
+    "majority",
+    "random",
+    "eager"
+   ],
+   "matches_baseline": false,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 2194.0186915887853,
+    "react": 9211.529595015576,
+    "reflection": 9314.844236760124,
+    "rule_based": 14790.180685358255,
+    "optimistic": 15763.627414330218,
+    "majority": 16599.592523364485,
+    "random": 19384.046728971964,
+    "eager": 21129.320872274144
+   }
+  },
+  {
+   "cogs_rate": 0.7,
+   "dispute_cost": 1000,
+   "escalation_cost": 1800,
+   "order": [
+    "oracle",
+    "transactional",
+    "react",
+    "reflection",
+    "rule_based",
+    "optimistic",
+    "majority",
+    "random",
+    "eager"
+   ],
+   "matches_baseline": false,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 2369.7196261682243,
+    "react": 9687.043613707165,
+    "reflection": 9790.358255451714,
+    "rule_based": 15522.890965732087,
+    "optimistic": 15763.627414330218,
+    "majority": 16599.592523364485,
+    "random": 19784.046728971964,
+    "eager": 21129.320872274144
+   }
+  },
+  {
+   "cogs_rate": 0.7,
+   "dispute_cost": 1000,
+   "escalation_cost": 3600,
+   "order": [
+    "oracle",
+    "transactional",
+    "react",
+    "reflection",
+    "optimistic",
+    "majority",
+    "rule_based",
+    "random",
+    "eager"
+   ],
+   "matches_baseline": false,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 2633.271028037383,
+    "react": 10400.314641744548,
+    "reflection": 10503.629283489097,
+    "optimistic": 15763.627414330218,
+    "majority": 16599.592523364485,
+    "rule_based": 16621.956386292833,
+    "random": 20384.046728971964,
+    "eager": 21129.320872274144
+   }
+  },
+  {
+   "cogs_rate": 0.7,
+   "dispute_cost": 2500,
+   "escalation_cost": 600,
+   "order": [
+    "oracle",
+    "transactional",
+    "react",
+    "reflection",
+    "rule_based",
+    "optimistic",
+    "majority",
+    "random",
+    "eager"
+   ],
+   "matches_baseline": false,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 2278.1308411214955,
+    "react": 9391.903426791278,
+    "reflection": 9501.760124610591,
+    "rule_based": 14949.059190031152,
+    "optimistic": 15927.178816199377,
+    "majority": 17291.181308411215,
+    "random": 19856.00934579439,
+    "eager": 22148.01246105919
+   }
+  },
+  {
+   "cogs_rate": 0.7,
+   "dispute_cost": 2500,
+   "escalation_cost": 1800,
+   "order": [
+    "oracle",
+    "transactional",
+    "react",
+    "reflection",
+    "rule_based",
+    "optimistic",
+    "majority",
+    "random",
+    "eager"
+   ],
+   "matches_baseline": false,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 2453.8317757009345,
+    "react": 9867.417445482866,
+    "reflection": 9977.27414330218,
+    "rule_based": 15681.769470404985,
+    "optimistic": 15927.178816199377,
+    "majority": 17291.181308411215,
+    "random": 20256.00934579439,
+    "eager": 22148.01246105919
+   }
+  },
+  {
+   "cogs_rate": 0.7,
+   "dispute_cost": 2500,
+   "escalation_cost": 3600,
+   "order": [
+    "oracle",
+    "transactional",
+    "react",
+    "reflection",
+    "optimistic",
+    "rule_based",
+    "majority",
+    "random",
+    "eager"
+   ],
+   "matches_baseline": true,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 2717.3831775700933,
+    "react": 10580.68847352025,
+    "reflection": 10690.545171339563,
+    "optimistic": 15927.178816199377,
+    "rule_based": 16780.834890965732,
+    "majority": 17291.181308411215,
+    "random": 20856.00934579439,
+    "eager": 22148.01246105919
+   }
+  },
+  {
+   "cogs_rate": 0.7,
+   "dispute_cost": 5000,
+   "escalation_cost": 600,
+   "order": [
+    "oracle",
+    "transactional",
+    "react",
+    "reflection",
+    "rule_based",
+    "optimistic",
+    "majority",
+    "random",
+    "eager"
+   ],
+   "matches_baseline": false,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 2418.3177570093458,
+    "react": 9692.526479750779,
+    "reflection": 9813.28660436137,
+    "rule_based": 15213.856697819314,
+    "optimistic": 16199.764485981308,
+    "majority": 18443.829283489096,
+    "random": 20642.61370716511,
+    "eager": 23845.831775700935
+   }
+  },
+  {
+   "cogs_rate": 0.7,
+   "dispute_cost": 5000,
+   "escalation_cost": 1800,
+   "order": [
+    "oracle",
+    "transactional",
+    "react",
+    "reflection",
+    "rule_based",
+    "optimistic",
+    "majority",
+    "random",
+    "eager"
+   ],
+   "matches_baseline": false,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 2594.0186915887853,
+    "react": 10168.040498442368,
+    "reflection": 10288.800623052959,
+    "rule_based": 15946.566978193146,
+    "optimistic": 16199.764485981308,
+    "majority": 18443.829283489096,
+    "random": 21042.61370716511,
+    "eager": 23845.831775700935
+   }
+  },
+  {
+   "cogs_rate": 0.7,
+   "dispute_cost": 5000,
+   "escalation_cost": 3600,
+   "order": [
+    "oracle",
+    "transactional",
+    "react",
+    "reflection",
+    "optimistic",
+    "rule_based",
+    "majority",
+    "random",
+    "eager"
+   ],
+   "matches_baseline": true,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 2857.570093457944,
+    "react": 10881.31152647975,
+    "reflection": 11002.071651090342,
+    "optimistic": 16199.764485981308,
+    "rule_based": 17045.632398753893,
+    "majority": 18443.829283489096,
+    "random": 21642.61370716511,
+    "eager": 23845.831775700935
+   }
+  },
+  {
+   "cogs_rate": 0.8,
+   "dispute_cost": 1000,
+   "escalation_cost": 600,
+   "order": [
+    "oracle",
+    "transactional",
+    "react",
+    "reflection",
+    "rule_based",
+    "majority",
+    "eager",
+    "random",
+    "optimistic"
+   ],
+   "matches_baseline": false,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 1510.6542056074766,
+    "react": 6260.355140186916,
+    "reflection": 6330.685358255451,
+    "rule_based": 10017.545171339563,
+    "majority": 10984.932087227415,
+    "eager": 13393.433021806854,
+    "random": 14382.925233644859,
+    "optimistic": 15329.942056074766
+   }
+  },
+  {
+   "cogs_rate": 0.8,
+   "dispute_cost": 1000,
+   "escalation_cost": 1800,
+   "order": [
+    "oracle",
+    "transactional",
+    "react",
+    "reflection",
+    "rule_based",
+    "majority",
+    "eager",
+    "random",
+    "optimistic"
+   ],
+   "matches_baseline": false,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 1686.3551401869158,
+    "react": 6735.869158878505,
+    "reflection": 6806.199376947041,
+    "rule_based": 10750.255451713396,
+    "majority": 10984.932087227415,
+    "eager": 13393.433021806854,
+    "random": 14782.925233644859,
+    "optimistic": 15329.942056074766
+   }
+  },
+  {
+   "cogs_rate": 0.8,
+   "dispute_cost": 1000,
+   "escalation_cost": 3600,
+   "order": [
+    "oracle",
+    "transactional",
+    "react",
+    "reflection",
+    "majority",
+    "rule_based",
+    "eager",
+    "optimistic",
+    "random"
+   ],
+   "matches_baseline": false,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 1949.9065420560748,
+    "react": 7449.140186915888,
+    "reflection": 7519.470404984424,
+    "majority": 10984.932087227415,
+    "rule_based": 11849.320872274144,
+    "eager": 13393.433021806854,
+    "optimistic": 15329.942056074766,
+    "random": 15382.925233644859
+   }
+  },
+  {
+   "cogs_rate": 0.8,
+   "dispute_cost": 2500,
+   "escalation_cost": 600,
+   "order": [
+    "oracle",
+    "transactional",
+    "react",
+    "reflection",
+    "rule_based",
+    "majority",
+    "eager",
+    "random",
+    "optimistic"
+   ],
+   "matches_baseline": false,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 1594.766355140187,
+    "react": 6440.728971962617,
+    "reflection": 6517.601246105919,
+    "rule_based": 10176.42367601246,
+    "majority": 11676.520872274143,
+    "eager": 14412.1246105919,
+    "random": 14854.88785046729,
+    "optimistic": 15493.493457943925
+   }
+  },
+  {
+   "cogs_rate": 0.8,
+   "dispute_cost": 2500,
+   "escalation_cost": 1800,
+   "order": [
+    "oracle",
+    "transactional",
+    "react",
+    "reflection",
+    "rule_based",
+    "majority",
+    "eager",
+    "random",
+    "optimistic"
+   ],
+   "matches_baseline": false,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 1770.4672897196263,
+    "react": 6916.242990654206,
+    "reflection": 6993.115264797508,
+    "rule_based": 10909.133956386293,
+    "majority": 11676.520872274143,
+    "eager": 14412.1246105919,
+    "random": 15254.88785046729,
+    "optimistic": 15493.493457943925
+   }
+  },
+  {
+   "cogs_rate": 0.8,
+   "dispute_cost": 2500,
+   "escalation_cost": 3600,
+   "order": [
+    "oracle",
+    "transactional",
+    "react",
+    "reflection",
+    "majority",
+    "rule_based",
+    "eager",
+    "optimistic",
+    "random"
+   ],
+   "matches_baseline": false,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 2034.018691588785,
+    "react": 7629.514018691589,
+    "reflection": 7706.386292834891,
+    "majority": 11676.520872274143,
+    "rule_based": 12008.199376947041,
+    "eager": 14412.1246105919,
+    "optimistic": 15493.493457943925,
+    "random": 15854.88785046729
+   }
+  },
+  {
+   "cogs_rate": 0.8,
+   "dispute_cost": 5000,
+   "escalation_cost": 600,
+   "order": [
+    "oracle",
+    "transactional",
+    "react",
+    "reflection",
+    "rule_based",
+    "majority",
+    "random",
+    "optimistic",
+    "eager"
+   ],
+   "matches_baseline": false,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 1734.9532710280373,
+    "react": 6741.352024922118,
+    "reflection": 6829.127725856698,
+    "rule_based": 10441.221183800622,
+    "majority": 12829.168847352024,
+    "random": 15641.492211838005,
+    "optimistic": 15766.079127725856,
+    "eager": 16109.943925233645
+   }
+  },
+  {
+   "cogs_rate": 0.8,
+   "dispute_cost": 5000,
+   "escalation_cost": 1800,
+   "order": [
+    "oracle",
+    "transactional",
+    "react",
+    "reflection",
+    "rule_based",
+    "majority",
+    "optimistic",
+    "random",
+    "eager"
+   ],
+   "matches_baseline": false,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 1910.6542056074766,
+    "react": 7216.866043613707,
+    "reflection": 7304.641744548287,
+    "rule_based": 11173.931464174455,
+    "majority": 12829.168847352024,
+    "optimistic": 15766.079127725856,
+    "random": 16041.492211838005,
+    "eager": 16109.943925233645
+   }
+  },
+  {
+   "cogs_rate": 0.8,
+   "dispute_cost": 5000,
+   "escalation_cost": 3600,
+   "order": [
+    "oracle",
+    "transactional",
+    "react",
+    "reflection",
+    "rule_based",
+    "majority",
+    "optimistic",
+    "eager",
+    "random"
+   ],
+   "matches_baseline": false,
+   "means": {
+    "oracle": 0.0,
+    "transactional": 2174.2056074766356,
+    "react": 7930.13707165109,
+    "reflection": 8017.91277258567,
+    "rule_based": 12272.996884735203,
+    "majority": 12829.168847352024,
+    "optimistic": 15766.079127725856,
+    "eager": 16109.943925233645,
+    "random": 16641.492211838005
+   }
+  }
+ ]
+}

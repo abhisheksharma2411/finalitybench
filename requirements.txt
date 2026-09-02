@@ -1,0 +1,12 @@
+# The benchmark core -- environment, fault engine, oracle, policies, corpus
+# generator -- uses only the standard library, so an evaluation can be
+# reproduced on a bare interpreter. These are for the test runner, the figures
+# and the optional Postgres event store.
+#
+# Bounded ranges rather than exact pins: the versions below are the ones the
+# published results were produced with, and anything newer in the range works.
+# Pinning exactly makes `make setup` fail on Python versions whose wheels
+# postdate the pin, which is how this bit me on 3.14.
+pytest>=8.3,<10
+matplotlib>=3.9,<4
+psycopg[binary]>=3.2,<4
