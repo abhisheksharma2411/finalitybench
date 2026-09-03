@@ -34,15 +34,15 @@ delivery stream, so disagreement follows from specified fault semantics rather
 than being authored. Grading is on executed monetary effects: an episode is
 scored by the merchant's terminal economic position, relative to a privileged
 reference told when the pending capture resolves. The corpus of \nTasks{} tasks
-includes \nPairs{} \emph{twin pairs} (\nPairTasks{} tasks)---tasks whose four system views are
-identical at the decision instant, whose authoritative probes both return
-\texttt{unknown}, and whose correct actions are opposite---verified across every
-evaluation seed rather than assumed. Over \nGrades{} graded episodes from nine
+includes \nPairs{} \emph{twin pairs} (\nPairTasks{} tasks): tasks whose four
+system views are identical at the decision instant, whose authoritative probes
+both return \texttt{unknown}, and whose eventual correct dispositions differ.
+That snapshot indistinguishability is checked under every evaluation seed rather
+than assumed; equivalence over all interaction traces is not claimed. Over \nGrades{} graded episodes from nine
 programmatic policies, ranking by single-task accuracy and by paired loss
 disagree in \rankInversions{} places: a ship-on-first-sign policy is second-best
-by accuracy at \optExact\%\ and worst in the suite by paired loss, collecting
-\$\optSettleTwin{} on twins that settle and \$\optFailTwin{} on twins that fail
-without being able to tell them apart. A runtime gating irreversible actions on
+by accuracy at \optExact\%\ and worst in the suite by paired loss, because it
+cannot tell the two members apart. A runtime gating irreversible actions on
 an authoritative finality probe reaches \gateExact\%\ and, unlike every polling
 policy, loses nothing to pass\textsuperscript{\nSeeds}; its residual loss is
 almost entirely one archetype, which prices finality information directly.

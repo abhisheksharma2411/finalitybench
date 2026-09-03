@@ -104,6 +104,10 @@ def abstract_text() -> str:
     body = re.sub(r"\\texttt\{([^}]*)\}", r"\1", body)
     body = re.sub(r"\\textsuperscript\{([^}]*)\}", r"^\1", body)
     body = body.replace("\\%", "%").replace("\\$", "$").replace("\\&", "&")
+    # \%\ leaves a dangling backslash once the escape is removed, and "65.7%\"
+    # is what would get pasted into the submission form.
+    body = re.sub(r"\\(?=[\s,.;:)])", "", body)
+    body = body.replace("\\ ", " ")
     body = body.replace("---", "--").replace("``", '"').replace("''", '"')
     body = re.sub(r"\s+", " ", body).strip()
     return body
