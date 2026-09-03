@@ -202,7 +202,7 @@ of what finality information is worth.
 | E2 ablation | fault attribution + firing rates | loss dominates; gate invariant across all arms |
 | E3 paired | 45/45 pairs verified; accuracy vs paired ranking | 6 rank inversions |
 | E4 transfer | tuned on public, measured on regenerated | tuned gap $37.48 vs $3.85 control floor |
-| E5 costs | 45 cost configurations | full order stable in 15/45; gate leads in 45/45 |
+| E5 costs | 45 cost configurations | full order stable in 20/45; gate leads in 45/45 |
 | E6 oracle | exhaustive plan search | reference beaten only on 2 chargeback tasks |
 
 **Reproduction.** `make reproduce` runs all of it from a clean tree: corpus,

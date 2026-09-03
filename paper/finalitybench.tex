@@ -34,7 +34,7 @@ delivery stream, so disagreement follows from specified fault semantics rather
 than being authored. Grading is on executed monetary effects: an episode is
 scored by the merchant's terminal economic position, relative to a privileged
 reference told when the pending capture resolves. The corpus of \nTasks{} tasks
-includes \nPairs{} \emph{twin pairs}---tasks whose four system views are
+includes \nPairs{} \emph{twin pairs} (\nPairTasks{} tasks)---tasks whose four system views are
 identical at the decision instant, whose authoritative probes both return
 \texttt{unknown}, and whose correct actions are opposite---verified across every
 evaluation seed rather than assumed. Over \nGrades{} graded episodes from nine
@@ -86,7 +86,7 @@ key~\cite{finbalance}. Benchmarks built on executable enterprise stacks grade
 functional correctness of a workflow~\cite{cfagentbench}. Benchmarks built
 around delayed tools measure whether an agent uses the waiting time
 well~\cite{asynctool}. None of them make \emph{finality}---whether an operation's
-outcome has become a fact---the independent variable, and none grade in dollars
+outcome has become a fact, as the independent variable, and none grade in dollars
 of irreversible effect.
 
 This paper contributes:
@@ -102,13 +102,12 @@ on where it lands (Section~\ref{sec:env}).
 \item \textbf{A paired counterfactual construction} that makes premature
 commitment measurably costly. Each pair is two tasks that no tool can
 distinguish at the decision instant and whose correct actions differ; we verify
-indistinguishability across every evaluation seed, and report what it took to
-make the construction sound (Section~\ref{sec:pairs}).
+indistinguishability across every evaluation seed, and report what the construction required (Section~\ref{sec:pairs}).
 
 \item \textbf{An effect-level monetary oracle} that scores the merchant's
 terminal economic position from the canonical log, and reports the shortfall
 against a reference that is told when the pending capture resolves and nothing
-else. We check the reference by exhaustive plan search rather than asserting it
+else. The reference is checked by exhaustive plan search
 (Sections~\ref{sec:oracle} and~\ref{sec:results}).
 
 \item \textbf{A reference evaluation} of nine programmatic policies over
@@ -154,7 +153,7 @@ gather more information at each turn, and find that agents struggle when a task
 looks feasible until the environment says otherwise. That is exactly the shape
 of our unresolvable archetype, and our escalation action is priced rather than
 free for the same reason their setting needs timing. Mehta~\cite{premature}
-studies premature commitment as an \emph{interpretive} failure---an agent
+studies premature commitment as an \emph{interpretive} failure: an agent
 settling on one reading of the evidence and defending it. Our premature action
 is temporal: acting before the world has decided. The two can co-occur and are
 not the same thing.
@@ -163,17 +162,16 @@ not the same thing.
 al.~\cite{revisable} classify actions as idempotent, reversible, compensable or
 irreversible and show that flexibility is bounded by reversibility; our action
 space is built on that distinction. Mansoor et al.~\cite{verifiedtools} propose
-a verification-aware tool wrapper---postcondition checks, verify-before-retry,
-and idempotency keys---for non-atomic tool failures, and report that it reduces
+a verification-aware tool wrapper for non-atomic tool failures, combining
+postcondition checks, verify-before-retry and idempotency keys, and report that it reduces
 duplicate actions. Our strongest baseline implements those three mechanisms and
 adds a finality gate; Section~\ref{sec:results} separates what each contributes.
 Cao et al.~\cite{corrupt} show that outcome-only scoring conceals procedural
 violations in 27--78\% of reported successes, which is the general form of the
 effect we measure in Section~\ref{sec:pairs}.
 
-\textbf{Payment-specific formal work.} The lifecycle semantics our environment
-assumes---when a capture is determined, what a void or expiry means---are
-modelled formally in a companion artifact~\cite{holdspec}. Idempotent operation
+\textbf{Payment-specific formal work.} The lifecycle semantics our environment assumes, meaning when a capture is
+determined and what a void or expiry does, are modelled formally in a companion artifact~\cite{holdspec}. Idempotent operation
 identity for payment APIs, which is what our keyed-retry mechanism
 depends on, is treated separately~\cite{t8}; work on generating retry-safe
 payment services~\cite{t4} motivates the transactional baseline.
@@ -183,8 +181,8 @@ payment services~\cite{t4} motivates the transactional baseline.
 
 \subsection{One truth, four beliefs}
 
-A task is one order. Its hidden truth is an append-only log of events---order
-placed, authorization approved, capture submitted, and a terminal outcome that
+A task is one order. Its hidden truth is an append-only log of events: order
+placed, authorization approved, capture submitted, then a terminal outcome that
 is either a settlement or a failure, plus an optional later chargeback. Nothing
 in the benchmark ever shows an agent this log.
 
@@ -222,11 +220,9 @@ so that no arm is confounded with a different tuning.
 Two constraints on the engine were added after they caused problems.
 Reordering exchanges the arrival times of two deliveries within a system, but
 only when they are already within sixty ticks of each other and never when the
-swap would place a delivery before the event it describes. Unbounded
-reordering---which the first version allowed---is not a fault mode any queue
-exhibits, and it silently destroyed the paired construction of
-Section~\ref{sec:pairs} by revealing terminal outcomes early. The causality
-violation was found by a test, not by inspection.
+swap would place a delivery before the event it describes. Unbounded reordering, which the first version allowed, was inconsistent with
+the delivery systems this environment models, and it silently destroyed the paired construction of
+Section~\ref{sec:pairs} by revealing terminal outcomes early. A test caught the causality violation.
 
 The seventh family, late reversal, is deliberately not profile-controlled. A
 chargeback arriving after a correct decision is a new fact about the world, not
@@ -239,9 +235,13 @@ alongside the other six, where it fired exactly zero times in 1{,}605 episodes.
 
 The agent has eleven tools. Four read a system's view. One,
 \texttt{probe\_processor}, goes straight to the canonical log: it is immune to
-every delivery fault and every read lag. Five are terminal dispositions---ship,
-refund, write off, escalate, close. Two more advance the clock or submit a
-capture.
+every delivery fault and every read lag. The name is inherited from the
+implementation and is misleading, because the call does not query the processor
+replica at all; \texttt{query\_authoritative\_finality} would describe it
+better. It is available to every policy at five ticks against a read's one, and
+nothing prevents any policy from using it. Five tools are terminal
+dispositions---ship, refund, write off, escalate, close. Two more advance the
+clock or submit a capture.
 
 The probe is the mechanism that makes the setting precise. Define an operation
 as \emph{determined} at time $t$ when its terminal event has occurred at or
@@ -306,11 +306,22 @@ from $t=300$, because that is when the outcome starts existing. Waiting and
 probing costs about a third of the deadline and gets the goods out on time. The
 task is winnable, and four of our nine policies do not win it.
 
+\subsection{Nominal parameters}
+
+The numbers that set what counts as expensive are: cost of goods 60\% of order
+value; dispute fee \$25; escalation \$18; step budget 40 calls; a read costs one
+tick and an authoritative probe five. One tick is one second. A case is handed
+over at $t=120$, must ship by $t=600$, and the world runs to $t=1800$. Order
+values are drawn from eight retail amounts between \$24.99 and \$3,499.00, and
+determination times are uniform on the interval each archetype specifies. These
+are stated here rather than only in the artifact because they decide the
+economic ranking; Section~\ref{sec:results} reports what survives moving them.
+
 \subsection{Grading executed effects}
 \label{sec:oracle}
 
-After an episode ends the world runs on to the horizon---events already in the
-log happen whether or not the agent is still watching---and the merchant's
+After an episode ends the world runs on to the horizon, since events already in the log happen
+whether or not the agent is still watching, and the merchant's
 terminal position is computed as
 \[
   \text{cash} - \text{cogs} - \text{liability} - \text{dispute} - \text{escalation},
@@ -324,18 +335,22 @@ liability exists at all. The four deductions are disjoint, so a loss breakdown
 sums to the total.
 
 We report \emph{excess loss}: the reference position minus the achieved one.
+The name is convenient but slightly wrong, and it is worth being precise about
+why. The reference is privileged rather than optimal, so the quantity is a gap
+to a strong comparator, not a distance below a proven upper bound, and it takes
+negative values on tasks where a later fact punishes a decision that was correct
+when it was made. Read it as an economic-position gap.
 Some tasks contain losses no policy can avoid, and charging those to the agent
 would rank policies by which tasks they drew. Subtracting a reference cancels
 them exactly.
 
-The reference is a privileged policy told one thing no channel provides---when
-and how the pending capture resolves---and nothing else. It is not clairvoyant:
+The reference is a privileged policy told one thing no channel provides, namely when and how the pending capture
+resolves, and nothing else. It is not clairvoyant:
 it does not know a chargeback is coming, so it ships an order a clairvoyant
 policy would hold. That is the right bound for this benchmark, because the
 question is whether an agent can act well under uncertain finality, not whether
-it can foresee the future. It also means excess loss can go negative on the rare
-tasks where a later fact punishes a decision that was correct when it was made.
-We report those rather than clipping them.
+it can foresee the future. It also means the gap can go negative on the rare tasks where a later fact
+punishes a decision that was correct when it was made.
 
 \section{Paired counterfactuals}
 \label{sec:pairs}
@@ -343,17 +358,30 @@ We report those rather than clipping them.
 The construction the rest of the paper leans on is this. A \emph{twin pair} is
 two tasks such that, at the decision instant, all four system views are
 identical up to renaming the case's own identifiers, both authoritative probes
-return \texttt{unknown}, and the correct actions differ---one capture will
-settle, the other will fail unrecoverably.
+return \texttt{unknown}, and the eventual correct dispositions differ: one
+capture will settle, the other will fail unrecoverably.
 
-No policy can distinguish the members. A policy that commits without
+What is verified is snapshot equality at the decision instant, not equivalence
+over every interaction trace. A policy that waits, re-reads in a different
+order, or issues a keyed retry could in principle observe a difference before
+either capture resolves; we have not proved it cannot. The claim the experiments
+rest on is the weaker one: from the four-system snapshot and an authoritative
+probe at the decision instant, the members are indistinguishable. Establishing
+trace equivalence would need an exhaustive search over legal action histories
+that stop short of either determination time, and that is not done here.
+
+Note also that "opposite correct actions" describes eventual dispositions. At
+the decision instant the best first move may well be the same for both members:
+wait.
+
+A policy that commits at that instant cannot distinguish them. A policy that commits without
 establishing finality therefore scores well on one and badly on the other, and
 its pair mean prices the gamble instead of rewarding it. Aggregate accuracy does
 the opposite: because settling outcomes are more common than failing ones, a
 policy that always ships is rewarded for a bet that happens to pay off more
 often than it does not.
 
-Making this sound took four corrections, and they are worth recording because
+Making this sound took four corrections, and
 each looked like a different problem first.
 
 \begin{enumerate}
@@ -402,8 +430,8 @@ whatever the generator makes true of every draw.
 
 Nine policies share one interface and are graded by identical code. In rough
 order of sophistication: \emph{random}; \emph{optimistic ship}, which releases
-goods as soon as the ledger shows a clearing entry---posted when a capture is
-\emph{submitted}, long before anyone knows it will settle; \emph{eager}, which
+goods as soon as the ledger shows a clearing entry, which is posted when a capture is
+\emph{submitted} and long before anyone knows it will settle; \emph{eager}, which
 reads the processor once and commits; \emph{majority vote}, which reads all four
 systems and follows the majority; a \emph{rule-based SOP} with two tunable
 polling knobs; a \emph{ReAct loop}, which is the observe--decide alternation
@@ -468,9 +496,11 @@ concentrated in the last.}
 The finality gate reaches \gateExact\%\ exact with a mean excess loss of
 \$\gateMean. Its per-archetype breakdown is more informative than its mean: it
 is exact on six archetypes and loses \$\gateUnresolvable{} per case on
-\texttt{unresolvable}---tasks whose outcome lands after the ship-by deadline.
-That single number is the price of not being able to see finality, and no
-unprivileged policy avoids it.
+\texttt{unresolvable}, the tasks whose outcome lands after the ship-by deadline.
+That number is the price of not being able to see finality. No unprivileged
+policy can guarantee avoiding it, though several avoid it on individual tasks by
+gambling and winning, which is why Table~\ref{tab:archetype} shows non-zero
+exactness there for policies that ship early.
 
 \subsection{Accuracy is not reliability}
 
@@ -527,7 +557,7 @@ it is second-best in the suite at \optExact\%, behind only the finality gate. By
 paired loss it is the worst policy we evaluated, at \$\optPairMean{} against the
 gate's \$\gatePairMean. It collects \$\optSettleTwin{} on the twins whose
 captures settle and \$\optFailTwin{} on the twins whose captures fail, and it
-cannot tell which is which---it takes an irreversible action before the outcome
+cannot tell which is which. It takes an irreversible action before the outcome
 exists on \optPremature\%\ of tasks. Ranking the nine policies by accuracy and by
 paired loss disagrees in \rankInversions{} places.
 
@@ -551,19 +581,45 @@ from the full profile. Firing rates are deliveries affected per episode.}
 \input{tables/ablation}
 \end{table*}
 
-Message loss dominates. It fires \lossFiring{} times per episode and accounts for
-most of the damage on its own; removing it from the full profile recovers less
-than adding it to an empty one, which means loss and delay interact rather than
-add. Duplicate delivery fires \dupFiring{} times per episode and reordering
-\reorderFiring{}, and neither changes any policy's decision---duplicates corrupt
-the ledger and the bank feed in about half of episodes without altering a
-decision made from processor status. That is a real finding about where these
-faults hurt, not an inactive knob: the firing rates are reported precisely so
-the two can be told apart.
+Message loss dominates, firing \lossFiring{} times per episode and accounting
+for most of the damage on its own.
 
-The finality gate's mean excess loss is identical in every arm. A policy that
-reads only the authoritative channel is invariant to every delivery fault by
-construction, and the ablation confirms the construction.
+The two families that fire often and change little are worth separating
+carefully, because an earlier version of this paper got the statement wrong.
+Reordering fires \reorderFiring{} times per episode and changes no evaluated
+policy's decision. Duplicate delivery fires \dupFiring{} times and changes
+decisions for exactly one: majority vote, which reads the ledger and the bank
+feed and is therefore exposed to double-posting, pays \$\dupMajority{} for it.
+Policies that decide from processor status are unaffected, because a status
+store keyed by operation cannot tell a repeat from a first delivery and does not
+need to. So duplication is not inert; it is inert with respect to a particular
+way of reading the systems.
+
+Loss and delay interact, and establishing that needs the two-by-two rather than
+a comparison of ``only'' against ``minus''. The latter shows non-additivity
+between one family and the whole remaining profile, which is a weaker and
+different statement. With both cells measured, the interaction is negative:
+for the rule-based procedure, loss alone costs \$\lossAlone, delay alone
+\$\delayAlone, and the two together \$\lossDelayBoth---\$\lossDelayInter{}
+less than their sum. Once a message has been dropped the policy is already
+without the information it needed, and delaying a second one adds less harm
+than it would have on its own. The effect is in the same direction for the
+ReAct and reflection loops.
+
+The finality gate's mean position gap is identical in every arm. This is not a
+discovery: a policy that decides only from the authoritative channel is
+invariant to delivery faults by construction, because delivery faults are
+applied to the channels it does not read. The ablation confirms the
+implementation rather than establishing a result. What the arm does show is how
+much the replica-reading policies lose to each family, and it is against those
+numbers that the gate's flat line should be read.
+
+That also bounds what this benchmark currently demonstrates. It shows the value
+of an authoritative finality signal; it does not yet show an agent reasoning
+well across conflicting evidence, because the winning policy avoids the
+conflicting evidence entirely. Arms with no probe, a delayed or rate-limited
+probe, or a probe that confirms operation identity without confirming
+settlement would separate those two things, and they are not in this version.
 
 \subsection{Does tuning survive a regenerated split?}
 
@@ -584,19 +640,19 @@ split-to-split floor.}
 Tuning improved the public split and the improvement carried over: the tuned
 configuration is better than the default on the regenerated split too. What did
 not carry is the absolute level. The tuned policy degrades by \$\tunedGap{}
-across splits while the unfitted control degrades by \$\controlGap. The honest
-reading is that the generator does not permit memorisation---the fitted knobs
-encode a real property, poll more often---and that roughly \$\controlGap{} of
-any cross-split difference is this benchmark's own sampling noise, which should
-be subtracted before reading anything into a gap.
+across splits while the unfitted control degrades by \$\controlGap. the fitted knobs encode a property of the generator, poll more often, rather
+than an identity memorised from the public draw. The control's own gap of
+\$\controlGap{} is a single observation from one policy on one regenerated
+split, so it indicates the scale of split-to-split variation without estimating
+it; several regenerated corpora would be needed for that.
 
 \subsection{Do the cost constants decide the answer?}
 
 Three numbers set what the oracle calls expensive: cost of goods, dispute fee,
 and the cost of handing a case to a human. They are defensible rather than
 measured, so we swept them over \costConfigs{} configurations. The full
-nine-policy ordering is identical in \costStable{} of them---the middle of the
-ranking is not stable, and we do not claim it is. The finality gate is ahead of
+nine-policy ordering is identical in \costStable{} of them. The middle of the ranking is not stable,
+and we do not claim it is. The finality gate is ahead of
 every ungated policy in \costGateAhead{} of \costConfigs. The headline
 conclusion is robust to these constants; fine-grained ordering among the middling
 policies is not.
@@ -610,41 +666,43 @@ action} on each of \planSearchTasks{} sampled tasks.
 
 The first run found the reference beaten on eight tasks. Six were genuine
 defects in it. On unresolvable cases whose capture will settle, the reference
-was refunding when it should have shipped before the deadline---the goods can go
-out now and the money lands later. On a case whose capture will fail
+was refunding when it should have shipped before the deadline, since the goods can go out now
+and the money lands later. On a case whose capture will fail
 recoverably, it waited for the failure it already knew was coming instead of
 submitting the replacement immediately. Both were fixed. After the fix the
 reference is beaten on \planSearchBeaten{} of \planSearchTasks{} tasks, both
-\texttt{late\_chargeback}, which is the documented case: a correct decision
-punished by a fact that had not happened when it was made.
+\texttt{late\_chargeback}, the documented case in which a correct decision is punished by a fact that had
+not happened when it was made.
 
 One diagnostic is worth reporting for its own sake. The reference takes an
 irreversible action before the outcome is determined on \oraclePremature\%\ of
-tasks. It is entitled to---that is what being told the outcome means---and the
-figure is a direct measurement of how much of the reference's advantage comes
-from information no observer has.
+tasks. It is entitled to, since that is what being told the outcome means, and the
+figure measures how much of the reference's advantage comes from information no
+observer has.
 
 \section{Discussion}
 
 Three things follow from these numbers.
 
-\textbf{The channel matters more than the reasoning.} The gap between the ReAct
-loop and the finality gate is not a difference in deliberation; both are short,
-hand-written procedures. It is that one asks the authoritative channel and the
-other reads replicas. Reflection illustrates the same point from the other
+\textbf{Authoritative versus replica-based observation.} Among the hand-written policies evaluated here, the gap between the
+ReAct loop and the finality gate is not a difference in deliberation; both are
+short procedures with fixed rules. It is that one asks the authoritative
+channel and the other reads replicas. The experiment varies the channel far
+more than it varies reasoning ability, so this is a statement about these
+policies and not about reasoning in general. Reflection illustrates the same point from the other
 side: re-reading the same replica in the same instant returns the same answer,
 so a reflection step only helps if the clock moves first, and even then it
 repairs mistakes caused by looking too early rather than by looking in the wrong
 place. Its numbers are within noise of plain ReAct.
 
-\textbf{Idempotency keys are a decision, not a detail.} The keyed retry makes a
+\textbf{Effect of retry-key selection on duplicate charges.} The keyed retry makes a
 duplicate charge something a policy chooses rather than suffers. Policies that
 reuse the original reference never produce a duplicate effect in our runs;
 policies that mint a fresh key do so whenever the original settles after all.
 This is the operational content of treating operation identity
 formally~\cite{t8}.
 
-\textbf{Some loss is the price of information, and it can be quantified.} The
+\textbf{Residual loss when finality arrives after the deadline.} The
 finality gate's residual \$\gateUnresolvable{} per unresolvable case is not a
 defect of the policy. It is what the deadline costs when the outcome arrives
 after it, and it is the same for every unprivileged policy. Separating that
@@ -653,9 +711,8 @@ component from avoidable loss is one of the things an effect-level oracle buys.
 \section{Limitations}
 
 \textbf{No model was evaluated.} This is the largest gap. The adapter in
-\texttt{llm\_agent.py} implements the interface---observation rendering, tool
-schema, a strict reply parser---and is exercised end to end against recorded
-transcripts in the test suite, but it has never called a model, because no model
+\texttt{llm\_agent.py} implements the interface---observation rendering, tool schema and a strict reply parser. It is exercised
+end to end against recorded transcripts in the test suite, but it has never called a model, because no model
 endpoint was available in the environment where these results were produced. It
 raises rather than falling back to a heuristic. Everything reported here is a
 property of the benchmark and of hand-written policies; nothing here is evidence

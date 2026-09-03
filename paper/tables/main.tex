@@ -1,10 +1,10 @@
 \begin{tabular}{lrrrrrrr}
 \toprule
-& \multicolumn{2}{c}{exact (\%)} & \multicolumn{3}{c}{excess loss (\$)} & \multicolumn{2}{c}{unsafe (\%)} \\
+& \multicolumn{2}{c}{exact (\%)} & \multicolumn{3}{c}{position gap (\$)} & \multicolumn{2}{c}{effects (\%)} \\
 \cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(lr){7-8}
-policy & any seed & pass\textsuperscript{5} & mean & p95 & max & premature & duplicate \\
+policy & single run & pass\textsuperscript{5} & mean & p95 & max & pre-det.\ irrev. & duplicate \\
 \midrule
-random & 25.2 & 25.2 & 252.57 & 1,417.60 & 3,499.00 & 47.4 & 18.4 \\
+random & 21.5 & 21.5 & 256.45 & 1,417.60 & 2,099.40 & 46.4 & 19.3 \\
 eager & 14.0 & 14.0 & 298.84 & 1,424.60 & 1,424.60 & 0.0 & 0.0 \\
 majority vote & 33.5 & 16.2 & 229.06 & 1,399.60 & 4,898.60 & 0.0 & 0.0 \\
 optimistic ship & 65.7 & 32.7 & 163.61 & 999.00 & 3,499.00 & 66.0 & 0.0 \\

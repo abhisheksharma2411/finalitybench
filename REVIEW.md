@@ -19,7 +19,7 @@ readiness decision.
 | 10 | The gate is invariant to every delivery fault family | E2: identical mean in all 14 arms | measured |
 | 11 | Tuning transfers across a regenerated split; ~$3.85 is the noise floor | E4 | measured |
 | 12 | The gate leads every ungated policy across all cost settings | E5: 45/45 configurations | measured |
-| 13 | The full nine-policy order is *not* stable across cost settings | E5: 15/45 | measured, and stated as a negative |
+| 13 | The full nine-policy order is *not* stable across cost settings | E5: 20/45 | measured, and stated as a negative |
 | 14 | The reference is optimal except on `late_chargeback` | E6: 1,215 plans × 40 tasks; beaten on 2, both chargeback | measured on a sample |
 | 15 | $245.16/case on `unresolvable` is the price of finality information | E1 by-archetype for the gate | measured |
 | 16 | The model adapter works | `tests::test_adapter_drives_a_real_episode` (replayed transcript), `test_llm_policy_refuses_to_run_without_a_backend` | implemented and tested, **never run against a model** |

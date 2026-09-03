@@ -1,9 +1,12 @@
 {
  "provenance": {
   "version": "1.0.0",
-  "git": "unversioned",
+  "git_commit": "adb0d196181ff7dad49bc63fb32986961c07fbfc",
+  "git_dirty": "yes",
+  "config_hash": "be72b05634bece05",
+  "command": "run_all.py",
   "python": "3.14.7",
-  "generated_at": "2026-09-02T08:20:17+00:00",
+  "generated_at": "2026-09-03T04:37:16+00:00",
   "experiment": "e4_contamination"
  },
  "public": {

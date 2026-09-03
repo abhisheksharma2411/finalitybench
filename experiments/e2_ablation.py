@@ -8,6 +8,8 @@ interact: a delayed delivery that is also duplicated is not the sum of the two.
 
 from __future__ import annotations
 
+import itertools
+
 from _common import banner, provenance, save
 
 from finalitybench.faults import FAULT_FAMILIES, PROFILE_FAMILIES, FaultProfile
@@ -72,6 +74,16 @@ def main() -> None:
         print(f"  {label:24s} transactional mean=${row['policies']['transactional']['mean_excess']/100:8.2f}"
               f"  react mean=${row['policies']['react']['mean_excess']/100:8.2f}")
 
+    # Pairwise cells. A difference between "loss only" and "the full profile
+    # minus loss" shows non-additivity between loss and everything else; it
+    # does not isolate a loss-by-delay interaction. That needs the 2x2, so the
+    # 2x2 is here.
+    for a, b in itertools.combinations(PROFILE_FAMILIES, 2):
+        label = f"only:{a}+{b}"
+        grades, row = arm(corpus, FaultProfile.only(a, b), label)
+        store.put_grades(f"e2-{label}", "e2_ablation", corpus.split, label, grades)
+        arms.append(row)
+
     for family in PROFILE_FAMILIES:
         for kind, profile in [(f"only:{family}", FaultProfile.only(family)),
                               (f"without:{family}", FaultProfile.all_but(family))]:
@@ -80,6 +92,29 @@ def main() -> None:
             arms.append(row)
             print(f"  {kind:24s} transactional mean=${row['policies']['transactional']['mean_excess']/100:8.2f}"
                   f"  react mean=${row['policies']['react']['mean_excess']/100:8.2f}")
+
+    # Interaction between two families, from the 2x2:
+    #   I(a,b) = [v(a+b) - v(0)] - ([v(a) - v(0)] + [v(b) - v(0)])
+    by_label = {a["label"]: a for a in arms}
+    interactions = []
+    for a, b in itertools.combinations(PROFILE_FAMILIES, 2):
+        pair = by_label.get(f"only:{a}+{b}")
+        if pair is None:
+            continue
+        for policy in REPORTED:
+            base = by_label["none"]["policies"][policy]["mean_excess"]
+            ea = by_label[f"only:{a}"]["policies"][policy]["mean_excess"] - base
+            eb = by_label[f"only:{b}"]["policies"][policy]["mean_excess"] - base
+            eab = pair["policies"][policy]["mean_excess"] - base
+            interactions.append({"a": a, "b": b, "policy": policy,
+                                 "effect_a": ea, "effect_b": eb, "effect_ab": eab,
+                                 "interaction": eab - (ea + eb)})
+    strongest = sorted(interactions, key=lambda r: -abs(r["interaction"]))[:8]
+    print("  strongest pairwise interactions (cents):")
+    for r in strongest:
+        print(f"    {r['policy']:14s} {r['a']}+{r['b']:16s} "
+              f"a={r['effect_a']/100:7.2f} b={r['effect_b']/100:7.2f} "
+              f"ab={r['effect_ab']/100:7.2f} I={r['interaction']/100:+7.2f}")
 
     save("e2_ablation", {
         "provenance": provenance(experiment="e2_ablation"),
@@ -90,6 +125,7 @@ def main() -> None:
         "firing_rates": firing,
         "late_reversal": late_reversal,
         "reported_policies": list(REPORTED),
+        "interactions": interactions,
         "arms": arms,
     })
 
