@@ -35,7 +35,13 @@ def build(staging: Path) -> list[str]:
     (staging / f"{MAIN}.tex").write_text(tex)
     carried = [f"{MAIN}.tex"]
 
+    # Only figures the source actually includes. arXiv rejects, or at least
+    # complains about, files that nothing references, and shipping a figure the
+    # paper does not use is a sign the paper and the figures have drifted apart.
     for pdf in sorted((ROOT / "figures").glob("*.pdf")):
+        if pdf.name not in tex:
+            print(f"  skipping unreferenced figure: {pdf.name}")
+            continue
         shutil.copy2(pdf, staging / pdf.name)
         carried.append(pdf.name)
 

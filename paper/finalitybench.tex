@@ -630,8 +630,8 @@ suggests the two are limited by the same thing.
 
 \subsection{Which faults cost what}
 
-Table~\ref{tab:ablation} isolates each family and removes each family, and
-reports how often each actually fires.
+Table~\ref{tab:ablation} and Figure~\ref{fig:ablation} isolate each family and
+remove each family, and report how often each actually fires.
 
 \begin{table*}[t]
 \centering
@@ -642,6 +642,16 @@ from the full profile. Firing rates are deliveries affected per episode.}
 \small
 \input{tables/ablation}
 \end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../figures/fig2_ablation.pdf}
+\caption{Each fault family measured twice: what it costs on its own above a
+fault-free baseline, and what removing it from the full profile recovers.
+Duplicate delivery moves only majority vote, which reads the ledger and the
+bank feed; reordering moves nothing.}
+\label{fig:ablation}
+\end{figure}
 
 Message loss dominates, firing \lossFiring{} times per episode and accounting
 for most of the damage on its own.

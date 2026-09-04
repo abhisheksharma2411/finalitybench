@@ -114,14 +114,14 @@ def fig2_ablation():
                 label=LABEL[policy], color=[INK, ACCENT, MUTED][i])
         ax2.bar([v + (i - 1) * width for v in x], without, width, color=[INK, ACCENT, MUTED][i])
 
-    for ax, title in ((ax1, "added by the family alone"), (ax2, "recovered by removing it")):
+    for ax, title in ((ax1, "added by the family alone"),
+                      (ax2, "recovered by removing it")):
         ax.set_xticks(list(x), [f.replace("_", "\n") for f in families], fontsize=7)
         ax.axhline(0, lw=0.6, color=INK)
-        ax.set_title(title, loc="left", fontsize=9)
-    ax1.set_ylabel("change in mean excess loss ($)")
+        ax.set_title(title, loc="left", fontsize=8.5)
+    ax1.set_ylabel("change in mean position gap ($)")
     ax1.legend(frameon=False, fontsize=7.5)
-    fig.suptitle("Loss is dominated by dropped messages, not by duplicated ones",
-                 x=0.012, ha="left", fontsize=9.5)
+    fig.subplots_adjust(top=0.80)
     fig.savefig(OUT / "fig2_ablation.pdf")
     plt.close(fig)
     print("  fig2_ablation.pdf")
