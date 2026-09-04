@@ -19,6 +19,7 @@ from __future__ import annotations
 import json
 import os
 import random
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -29,6 +30,14 @@ from typing import Any
 from .openai_backend import ProtocolError, Usage
 
 BASE = "https://generativelanguage.googleapis.com/v1beta/models"
+
+#: Requests-per-minute pacing, shared by every backend instance for a model.
+#: Exponential backoff alone cannot outrun a per-minute cap when an episode
+#: issues calls back to back: the retry lands inside the same window that
+#: rejected the original. Pacing spaces the calls out instead of reacting after
+#: they are refused, which is what the free tier needs for the Gemma models.
+_pace_lock = threading.Lock()
+_last_call: dict[str, float] = {}
 
 #: Gemini accepts only these keys inside a parameter schema.
 _ALLOWED = {"type", "format", "description", "nullable", "enum", "items",
@@ -73,6 +82,8 @@ class GeminiBackend:
     temperature: float | None = None
     max_retries: int = 5
     timeout: int = 120
+    #: Minimum seconds between calls to this model, across all threads.
+    min_interval: float = 0.0
     #: Both are probed rather than assumed. An earlier version disabled them
     #: for Gemma on the assumption that an open-weight model served through
     #: this API would not support them. It does support both, and the
@@ -90,6 +101,19 @@ class GeminiBackend:
                 "paste it into a transcript."
             )
 
+    def _wait_turn(self) -> None:
+        if self.min_interval <= 0:
+            return
+        while True:
+            with _pace_lock:
+                now = time.monotonic()
+                earliest = _last_call.get(self.model, 0.0) + self.min_interval
+                if now >= earliest:
+                    _last_call[self.model] = now
+                    return
+                delay = earliest - now
+            time.sleep(delay)
+
     def _post(self, payload: dict[str, Any]) -> dict[str, Any]:
         url = f"{BASE}/{urllib.parse.quote(self.model)}:generateContent"
         request = urllib.request.Request(
@@ -100,6 +124,7 @@ class GeminiBackend:
         delay = 2.0
         for attempt in range(self.max_retries):
             try:
+                self._wait_turn()
                 with urllib.request.urlopen(request, timeout=self.timeout) as response:
                     return json.load(response)
             except urllib.error.HTTPError as exc:

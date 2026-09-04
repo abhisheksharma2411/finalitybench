@@ -45,10 +45,15 @@ MODELS = [
     ("gemini-3.1-pro-preview", "frontier"),
 ]
 
-SEEDS = (0, 1)
-PAIRS_WANTED = 8
-SINGLES_PER_ARCHETYPE = 3
-MAX_WORKERS = 6
+SEEDS = tuple(int(x) for x in os.environ.get("E7_SEEDS", "0,1").split(","))
+PAIRS_WANTED = int(os.environ.get("E7_PAIRS", "8"))
+SINGLES_PER_ARCHETYPE = int(os.environ.get("E7_SINGLES", "3"))
+MAX_WORKERS = int(os.environ.get("E7_WORKERS", "6"))
+#: Restrict the run to these models, comma separated. Used to re-run one family
+#: at a lower concurrency after it exhausted a per-model rate limit.
+ONLY = [m for m in os.environ.get("E7_ONLY", "").split(",") if m]
+#: Merge into an existing result file rather than replacing it.
+MERGE = os.environ.get("E7_MERGE", "") == "1"
 
 _throttle = threading.Semaphore(MAX_WORKERS)
 
@@ -70,8 +75,13 @@ def subset(corpus, rng):
     return chosen
 
 
+#: Seconds between calls, per model. Gemma's free-tier ceiling is far lower
+#: than the Gemini models'.
+PACE = float(os.environ.get("E7_PACE", "0"))
+
+
 def one_episode(model, case, seed, profile, reference):
-    backend = GeminiBackend(model=model)
+    backend = GeminiBackend(model=model, min_interval=PACE)
     started = time.time()
     row = {
         "model": model, "task_id": case.task_id, "archetype": case.archetype,
@@ -109,6 +119,9 @@ def main() -> None:
     corpus = build_corpus(n_tasks=320)
     profile = FaultProfile()
     cases = subset(corpus, random.Random(7))
+    models = [(m, t) for m, t in MODELS if not ONLY or m in ONLY]
+    if ONLY:
+        print(f"  restricted to {[m for m, _ in models]} at {MAX_WORKERS} workers")
     print(f"  {len(cases)} tasks x {len(SEEDS)} seeds x {len(MODELS)} models "
           f"= {len(cases)*len(SEEDS)*len(MODELS)} episodes")
 
@@ -121,7 +134,7 @@ def main() -> None:
             _, pos = run_episode(TransactionalRuntimePolicy(), case, profile, seed)
             gate[(case.task_id, seed)] = ref.value - pos.value
 
-    jobs = [(m, c, s) for m, _ in MODELS for c in cases for s in SEEDS]
+    jobs = [(m, c, s) for m, _ in models for c in cases for s in SEEDS]
     rows, done = [], 0
     started = time.time()
     with futures.ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
@@ -135,6 +148,17 @@ def main() -> None:
             done += 1
             if done % 25 == 0:
                 print(f"  {done}/{len(jobs)} episodes, {time.time()-started:.0f}s")
+
+    if MERGE:
+        from _common import load
+        try:
+            previous = load("e7_models")["rows"]
+            keep = {(r["model"], r["task_id"], r["seed"]) for r in rows}
+            rows = [r for r in previous
+                    if (r["model"], r["task_id"], r["seed"]) not in keep] + rows
+            print(f"  merged with previous run, {len(rows)} rows total")
+        except FileNotFoundError:
+            pass
 
     save("e7_models", {
         "provenance": provenance(experiment="e7_models"),

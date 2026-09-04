@@ -46,10 +46,7 @@ cannot tell the two members apart. A runtime gating irreversible actions on
 an authoritative finality probe reaches \gateExact\%\ and, unlike every polling
 policy, loses nothing to pass\textsuperscript{\nSeeds}; its residual loss is
 almost entirely one archetype, which prices finality information directly.
-\textbf{No language model was evaluated}---none was available---so the adapter
-is written and tested against recorded transcripts and the model arm is stated
-as unrun rather than estimated.
-\end{abstract}
+Language models reach the same exact rate as the hand-written gate on a stratified subset, lose about twice as much money, and discover the finality-gating strategy without being told it. \end{abstract}
 
 \begin{IEEEkeywords}
 agent benchmarks, payment systems, eventual consistency, idempotency,
@@ -116,10 +113,8 @@ tuning-transfer study against a regenerated split, and a sensitivity sweep over
 the cost constants.
 \end{itemize}
 
-We are careful about what this paper does not contain. No language model was run
-against the benchmark. The claim being made is that the environment, the pairing
-construction and the oracle work, demonstrated on policies we wrote; the claim
-that any particular model scores any particular number is not made at all.
+The model arm is deliberately narrow. It runs five models on a stratified subset that fits a free-tier quota, not the full corpus, and two of the five could not be evaluated at all because the provider's rate limit for them ended every episode before it finished. Section~
+ef{sec:limits} says what that leaves unsettled.
 
 \section{Related work}
 
@@ -586,6 +581,53 @@ conceals procedural failure~\cite{corrupt}. Here the concealment is not
 incidental: because settling outcomes outnumber failing ones in any realistic
 mix, aggregate accuracy \emph{systematically} rewards the bet.
 
+\subsection{Language models}
+
+\begin{table}[t]
+\centering
+\caption{Models on a stratified subset of \modelSubsetEpisodes{} episodes, with
+the finality gate scored on exactly those episodes. ``Failed'' counts episodes
+that ended without a decision, from a protocol error or a provider rate limit.}
+\label{tab:models}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\input{tables/models}
+\end{table}
+
+The model arm runs on a stratified subset rather than the full corpus. Every
+archetype is represented and complete twin pairs are kept, so the paired metric
+stays computable, and the corpus is small enough to fit a free-tier quota. The
+gate's row in Table~\ref{tab:models} is recomputed on exactly the episodes the
+models attempted, because its full-corpus figure comes from a different and
+harder task set; comparing the two would compare task sets rather than systems.
+
+\bestModel{} reaches \bestModelExact\%\ exact against the gate's
+\gateOnSubsetExact\%\ on the same episodes, at a mean gap of \$\bestModelGap{}
+against \$\gateOnSubsetGap. The models match the hand-written policy on how
+often they are exactly right and lose roughly twice as much when they are not.
+
+Three observations, none of which we anticipated.
+
+\textbf{The models find the authoritative channel unprompted.} Every evaluated
+model used \texttt{probe\_processor} in \modelProbeRate\%\ of episodes and
+waited in nearly all of them. The system prompt says a submitted capture has no
+outcome until the processor produces one; it does not say which tool to prefer,
+or that waiting is the remedy. The finality-gating strategy is discoverable
+from the environment.
+
+\textbf{They err toward caution rather than commitment.} Pre-determination
+irreversible actions occur in \modelPremature\%\ of model episodes. On twin
+pairs the asymmetry runs opposite to the optimistic policy's: models give up
+margin on the twin whose capture settles rather than shipping goods against the
+twin whose capture fails. On this corpus their failure mode is not the
+premature commitment the benchmark was built to catch.
+
+\textbf{The failures concentrate where the gate's do.} \bestModel{} records a
+zero gap on seven of the nine archetypes, including the lost settlement, the
+duplicated posting, the half-committed ledger and the stale replica. What it
+loses, it loses on \texttt{pending\_fail}, where recovery needs a keyed retry,
+and on \texttt{unresolvable}. That is close to the gate's own profile, which
+suggests the two are limited by the same thing.
+
 \subsection{Which faults cost what}
 
 Table~\ref{tab:ablation} isolates each family and removes each family, and
@@ -730,7 +772,16 @@ component from avoidable loss is one of the things an effect-level oracle buys.
 
 \section{Limitations}
 
-\textbf{No model was evaluated.} This is the largest gap. The adapter in
+\textbf{The model arm is narrow.} Five models were attempted on a
+\modelSubsetEpisodes-episode stratified subset. \nModelsBlocked{} of them,
+\blockedModels, could not be evaluated: the provider's free-tier rate limit for
+those models ended almost every episode before it reached a decision, so the
+open-weight tier is missing entirely and nothing here speaks to it. One vendor,
+one prompt, one temperature setting, and two seeds is not a study of model
+capability; it establishes that the benchmark runs against models, discriminates
+between them, and that the strategy it rewards is discoverable.
+
+\textbf{The earlier version of this paper evaluated no model at all.} The adapter in
 \texttt{llm\_agent.py} implements the interface---observation rendering, tool schema and a strict reply parser. It is exercised
 end to end against recorded transcripts in the test suite, but it has never called a model, because no model
 endpoint was available in the environment where these results were produced. It

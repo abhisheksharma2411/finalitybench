@@ -177,21 +177,44 @@ def _interaction_macros(e2):
     }
 
 
+def model_context(e7):
+    """The finality gate restricted to the episodes the models actually ran.
+
+    Comparing a model's score on a subset against the gate's score on the full
+    corpus would compare two different task sets. The gate's numbers here are
+    computed on exactly the episodes the models attempted.
+    """
+    ok = [r for r in e7["rows"] if r["ok"]]
+    keys = {(r["task_id"], r["seed"]) for r in ok}
+    gaps = [e7["gate_gap"][f"{t}|{s}"] for t, s in keys]
+    if not gaps:
+        return {"exact": 0.0, "mean": 0.0, "n": 0}
+    return {"exact": sum(1 for g in gaps if g == 0) / len(gaps),
+            "mean": sum(gaps) / len(gaps), "n": len(gaps)}
+
+
 def table_models(e7):
     """Language models, by tier."""
     rows = e7["rows"]
+    ctx = model_context(e7)
     out = [r"\begin{tabular}{llrrrrrr}", r"\toprule",
-           r"model & tier & episodes & protocol & exact (\%) & mean gap (\$)"
+           r"system & tier & episodes & failed & exact (\%) & mean gap (\$)"
            r" & pre-det.\ (\%) & steps \\",
+           r"\midrule",
+           rf"finality gate & policy & {ctx['n']} & 0 & {pct(ctx['exact'],1)} & "
+           rf"{money(ctx['mean'])} & 0.0 & --- \\",
            r"\midrule"]
     for entry in e7["models"]:
         name = entry["name"]
         mine = [r for r in rows if r["model"] == name]
         ok = [r for r in mine if r["ok"]]
-        proto = sum(1 for r in mine if r.get("protocol_error"))
-        if not ok:
-            out.append(f"\\texttt{{{name}}} & {entry['tier']} & 0 & {proto} & "
-                       f"--- & --- & --- & --- \\\\")
+        proto = sum(1 for r in mine if not r["ok"])
+        # A rate computed from one or two episodes that slipped past a rate
+        # limit is noise wearing a percent sign. Below the threshold the row
+        # records what happened and reports no statistics.
+        if len(ok) < 10:
+            out.append(f"\\texttt{{{name}}} & {entry['tier']} & {len(ok)} & {proto} & "
+                       f"\\multicolumn{{4}}{{c}}{{\\emph{{rate-limited, not evaluated}}}} \\\\")
             continue
         exact = sum(1 for r in ok if r["exact"]) / len(ok)
         gap = sum(r["gap"] for r in ok) / len(ok)
@@ -218,7 +241,21 @@ def model_macros(e7):
             best = (entry["name"], exact, sum(r["gap"] for r in mine) / len(mine))
     total = len(e7["rows"])
     proto = sum(1 for r in e7["rows"] if r.get("protocol_error"))
+    ctx = model_context(e7)
+    # A model counts as evaluated only with a usable sample. One episode that
+    # slipped through a rate limit is not an evaluation.
+    MIN_EPISODES = 10
+    ran = [e["name"] for e in e7["models"]
+           if sum(1 for r in e7["rows"] if r["model"] == e["name"] and r["ok"])
+           >= MIN_EPISODES]
+    blocked = [e["name"] for e in e7["models"] if e["name"] not in ran]
     return {
+        "nModelsRan": len(ran),
+        "nModelsBlocked": len(blocked),
+        "blockedModels": ", ".join(f"\\texttt{{{b}}}" for b in blocked) or "none",
+        "modelSubsetEpisodes": ctx["n"],
+        "gateOnSubsetExact": pct(ctx["exact"], 1),
+        "gateOnSubsetGap": money(ctx["mean"]),
         "nModels": len(e7["models"]),
         "nModelEpisodes": total,
         "modelProtocolRate": pct(proto / max(1, total), 1),
@@ -227,6 +264,10 @@ def model_macros(e7):
         "bestModelGap": money(best[2]) if best else "0",
         "modelPremature": pct(
             sum(1 for r in rows if r["premature"]) / max(1, len(rows)), 1),
+        "modelProbeRate": pct(
+            sum(1 for r in rows if "probe_processor" in r["tools"]) / max(1, len(rows)), 1),
+        "modelWaitRate": pct(
+            sum(1 for r in rows if "wait" in r["tools"]) / max(1, len(rows)), 1),
     }
 
 
