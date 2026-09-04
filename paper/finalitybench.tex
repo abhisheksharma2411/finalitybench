@@ -471,9 +471,11 @@ and Table~\ref{tab:archetype} breaks accuracy down by archetype.
 \begin{table*}[t]
 \centering
 \caption{Nine policies over \nTasks{} tasks and \nSeeds{} evaluation seeds
-(\nGrades{} graded episodes). Excess loss is the shortfall against the
-finality-oracle reference; ``premature'' counts irreversible actions taken
-before the pending capture's outcome existed.}
+(\nGrades{} graded episodes). The gap is the shortfall against the
+finality-oracle reference; ``pre-det.\ irrev.'' counts irreversible actions
+taken before the pending capture's outcome existed. Brackets are 95\%
+percentile bootstrap intervals over \bootUnits{} independent units, with twin
+pairs resampled as one unit.}
 \label{tab:main}
 \small
 \input{tables/main}
@@ -501,6 +503,24 @@ That number is the price of not being able to see finality. No unprivileged
 policy can guarantee avoiding it, though several avoid it on individual tasks by
 gambling and winning, which is why Table~\ref{tab:archetype} shows non-zero
 exactness there for policies that ship early.
+
+\subsection{How much of this is sampling noise}
+
+The \nGrades{} graded episodes are not \nGrades{} independent observations. The
+same \nTasks{} tasks recur under every seed, a policy's behaviour on one seed is
+correlated with its behaviour on another, and the two members of a twin pair are
+two views of one construction rather than two draws. Intervals are therefore
+computed by a bootstrap over tasks, resampling \bootUnits{} independent units
+with twin pairs held together, \bootReplicates{} replicates.
+
+The intervals are wide. The finality gate's mean gap is \$\gateGapCI, a range
+of roughly threefold, and its exact rate is \gateExactCI\%. Point estimates on
+a corpus this size carry that much uncertainty, and comparisons are the more
+useful quantity: measured on a shared task resample, the gate's mean gap sits
+\$\gateVsReact{} below the ReAct loop's, an interval that excludes zero, as does
+every comparison between the gate and an ungated policy. The ReAct and
+reflection loops are not separable at this sample size, which is consistent with
+what Section~\ref{sec:results} says about reflection over a stale replica.
 
 \subsection{Accuracy is not reliability}
 

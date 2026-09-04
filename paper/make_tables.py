@@ -36,6 +36,11 @@ def pct(x, places=1):
     return f"{x*100:.{places}f}"
 
 
+def _ci(entry, scale=1.0, places=1):
+    return (f"{entry['point']*scale:.{places}f} "
+            f"[{entry['low']*scale:.{places}f}, {entry['high']*scale:.{places}f}]")
+
+
 def table_main(d):
     rows = {r["policy"]: r for r in d["policies"]}
     k = len(d["seeds"])
@@ -52,9 +57,14 @@ def table_main(d):
     for name in ORDER:
         r = rows[name]
         bold = r"\bfseries " if name == "transactional" else ""
+        ci = r.get("ci", {})
+        exact = (_ci(ci["exact_rate"], 100, 1) if "exact_rate" in ci
+                 else pct(r["exact_rate"]))
+        gap = (_ci(ci["mean_excess"], 0.01, 2) if "mean_excess" in ci
+               else money(r["mean_excess"]))
         out.append(
-            f"{bold}{LABEL[name]} & {pct(r['exact_rate'])} & {pct(r['pass_at_k'])} & "
-            f"{money(r['mean_excess'])} & {money(r['p95_excess'])} & "
+            f"{bold}{LABEL[name]} & {exact} & {pct(r['pass_at_k'])} & "
+            f"{gap} & {money(r['p95_excess'])} & "
             f"{money(r['max_excess'])} & {pct(r['premature_rate'])} & "
             f"{pct(r['duplicate_rate'])} \\\\"
         )
@@ -167,6 +177,59 @@ def _interaction_macros(e2):
     }
 
 
+def table_models(e7):
+    """Language models, by tier."""
+    rows = e7["rows"]
+    out = [r"\begin{tabular}{llrrrrrr}", r"\toprule",
+           r"model & tier & episodes & protocol & exact (\%) & mean gap (\$)"
+           r" & pre-det.\ (\%) & steps \\",
+           r"\midrule"]
+    for entry in e7["models"]:
+        name = entry["name"]
+        mine = [r for r in rows if r["model"] == name]
+        ok = [r for r in mine if r["ok"]]
+        proto = sum(1 for r in mine if r.get("protocol_error"))
+        if not ok:
+            out.append(f"\\texttt{{{name}}} & {entry['tier']} & 0 & {proto} & "
+                       f"--- & --- & --- & --- \\\\")
+            continue
+        exact = sum(1 for r in ok if r["exact"]) / len(ok)
+        gap = sum(r["gap"] for r in ok) / len(ok)
+        prem = sum(1 for r in ok if r["premature"]) / len(ok)
+        steps = sum(r["steps"] for r in ok) / len(ok)
+        out.append(
+            f"\\texttt{{{name}}} & {entry['tier']} & {len(ok)} & {proto} & "
+            f"{pct(exact,1)} & {money(gap)} & {pct(prem,1)} & {steps:.1f} \\\\")
+    out += [r"\bottomrule", r"\end{tabular}"]
+    return "\n".join(out)
+
+
+def model_macros(e7):
+    rows = [r for r in e7["rows"] if r["ok"]]
+    if not rows:
+        return {}
+    best = None
+    for entry in e7["models"]:
+        mine = [r for r in rows if r["model"] == entry["name"]]
+        if not mine:
+            continue
+        exact = sum(1 for r in mine if r["exact"]) / len(mine)
+        if best is None or exact > best[1]:
+            best = (entry["name"], exact, sum(r["gap"] for r in mine) / len(mine))
+    total = len(e7["rows"])
+    proto = sum(1 for r in e7["rows"] if r.get("protocol_error"))
+    return {
+        "nModels": len(e7["models"]),
+        "nModelEpisodes": total,
+        "modelProtocolRate": pct(proto / max(1, total), 1),
+        "bestModel": best[0].replace("_", r"\_") if best else "n/a",
+        "bestModelExact": pct(best[1], 1) if best else "0",
+        "bestModelGap": money(best[2]) if best else "0",
+        "modelPremature": pct(
+            sum(1 for r in rows if r["premature"]) / max(1, len(rows)), 1),
+    }
+
+
 def macros(e1, e2, e3, e4, e5, e6):
     rows = {r["policy"]: r for r in e1["policies"]}
     corpus = e1["corpus"]
@@ -203,6 +266,18 @@ def macros(e1, e2, e3, e4, e5, e6):
         "ruleExact": pct(rows["rule_based"]["exact_rate"]),
         "rulePassK": pct(rows["rule_based"]["pass_at_k"]),
         "rankInversions": e3["rank_inversions"],
+        "gateExactCI": _ci(
+            next(r for r in e1["policies"] if r["policy"] == "transactional")
+            ["ci"]["exact_rate"], 100, 1),
+        "gateGapCI": _ci(
+            next(r for r in e1["policies"] if r["policy"] == "transactional")
+            ["ci"]["mean_excess"], 0.01, 2),
+        "gateVsReact": (lambda d: f"{d['point']/100:.2f} "
+                        f"[{d['low']/100:.2f}, {d['high']/100:.2f}]")(
+            e1["gate_vs_others_mean_gap"]["react"]),
+        "bootReplicates": e1["bootstrap"]["replicates"],
+        "bootUnits": next(r for r in e1["policies"]
+                          if r["policy"] == "transactional")["ci"]["exact_rate"]["n_units"],
         "tunedGap": money(e4["rows"][0]["transfer_gap"]),
         "controlGap": money(e4["control"][0]["transfer_gap"]),
         "tunedPublic": money(e4["rows"][0]["public_mean_excess"]),
@@ -240,7 +315,16 @@ def main():
     (TABLES / "paired.tex").write_text(table_paired(e3))
     (TABLES / "ablation.tex").write_text(table_ablation(e2))
     (TABLES / "transfer.tex").write_text(table_transfer(e4))
-    (ROOT / "paper" / "numbers.tex").write_text(macros(e1, e2, e3, e4, e5, e6) + "\n")
+    e7_path = RESULTS / "e7_models.json"
+    extra = {}
+    if e7_path.exists():
+        e7 = load("e7_models")
+        (TABLES / "models.tex").write_text(table_models(e7))
+        extra = model_macros(e7)
+    text = macros(e1, e2, e3, e4, e5, e6)
+    if extra:
+        text += "\n" + "\n".join(rf"\newcommand{{\{k}}}{{{v}}}" for k, v in extra.items())
+    (ROOT / "paper" / "numbers.tex").write_text(text + "\n")
     for f in sorted(TABLES.glob("*.tex")):
         print(f"  {f.relative_to(ROOT)}")
     print(f"  paper/numbers.tex")
