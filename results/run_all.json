@@ -1,20 +1,20 @@
 {
  "provenance": {
   "version": "1.0.0",
-  "git_commit": "adb0d196181ff7dad49bc63fb32986961c07fbfc",
+  "git_commit": "526026ddcbe9c98a39e82f3b97f9955be475b681",
   "git_dirty": "yes",
   "config_hash": "be72b05634bece05",
   "command": "run_all.py",
   "python": "3.14.7",
-  "generated_at": "2026-09-03T04:38:41+00:00",
+  "generated_at": "2026-09-04T04:07:00+00:00",
   "experiment": "run_all"
  },
  "timings_seconds": {
-  "e1_main": 2.4,
-  "e2_ablation": 62.43,
+  "e1_main": 23.1,
+  "e2_ablation": 52.89,
   "e3_paired": 1.8,
-  "e4_contamination": 14.41,
-  "e5_costs": 82.27,
-  "e6_oracle": 2.54
+  "e4_contamination": 14.38,
+  "e5_costs": 81.21,
+  "e6_oracle": 2.58
  }
 }

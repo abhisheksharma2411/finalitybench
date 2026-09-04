@@ -1,12 +1,12 @@
 {
  "provenance": {
   "version": "1.0.0",
-  "git_commit": "b0dae92ecb5dea39082d61447200ae8b7c54d095",
+  "git_commit": "526026ddcbe9c98a39e82f3b97f9955be475b681",
   "git_dirty": "yes",
   "config_hash": "be72b05634bece05",
-  "command": "e1_main.py",
+  "command": "run_all.py",
   "python": "3.14.7",
-  "generated_at": "2026-09-04T00:13:58+00:00",
+  "generated_at": "2026-09-04T04:04:28+00:00",
   "experiment": "e1_main"
  },
  "corpus": {
@@ -55,98 +55,98 @@
   {
    "policy": "random",
    "n": 1605,
-   "exact_rate": 0.26479750778816197,
-   "mean_excess": 25202.109034267913,
+   "exact_rate": 0.21495327102803738,
+   "mean_excess": 25878.317757009347,
    "p95_excess": 141760.0,
-   "max_excess": 209940.0,
-   "premature_rate": 0.4766355140186916,
-   "duplicate_rate": 0.16822429906542055,
-   "lost_rate": 0.4517133956386293,
-   "mean_steps": 3.102803738317757,
-   "mean_latency": 26.722741433021806,
-   "correct_escalation": 0.2894736842105263,
-   "over_escalation": 0.3462897526501767,
-   "negative_excess_rate": 0.009345794392523364,
-   "pass_at_k": 0.26479750778816197,
+   "max_excess": 349900.0,
+   "premature_rate": 0.4392523364485981,
+   "duplicate_rate": 0.1557632398753894,
+   "lost_rate": 0.4953271028037383,
+   "mean_steps": 3.3862928348909658,
+   "mean_latency": 30.25545171339564,
+   "correct_escalation": 0.34210526315789475,
+   "over_escalation": 0.3250883392226148,
+   "negative_excess_rate": 0.021806853582554516,
+   "pass_at_k": 0.21495327102803738,
    "paired": {
     "n_pairs": 225,
-    "mean_pair_excess": 21841.31111111111,
-    "max_pair_excess": 106220.0,
-    "median_pair_excess": 5200.0
+    "mean_pair_excess": 25258.766666666666,
+    "max_pair_excess": 175850.0,
+    "median_pair_excess": 7780.0
    },
    "by_archetype": {
     "duplicate_settlement": {
      "n": 190,
-     "exact_rate": 0.2894736842105263,
-     "mean_excess": 18537.894736842107
+     "exact_rate": 0.2631578947368421,
+     "mean_excess": 17290.526315789473
     },
     "late_chargeback": {
      "n": 65,
-     "exact_rate": 0.3076923076923077,
-     "mean_excess": 11290.0
+     "exact_rate": 0.23076923076923078,
+     "mean_excess": -14003.0
     },
     "lost_settlement": {
      "n": 225,
      "exact_rate": 0.2222222222222222,
-     "mean_excess": 21352.88888888889
+     "mean_excess": 21968.0
     },
     "partial_ledger": {
      "n": 160,
-     "exact_rate": 0.125,
-     "mean_excess": 35965.0
+     "exact_rate": 0.3125,
+     "mean_excess": 28243.125
     },
     "pending_fail": {
      "n": 225,
-     "exact_rate": 0.08888888888888889,
-     "mean_excess": 33173.97777777778
+     "exact_rate": 0.044444444444444446,
+     "mean_excess": 37249.555555555555
     },
     "pending_fail_hard": {
      "n": 130,
-     "exact_rate": 0.3076923076923077,
-     "mean_excess": 27295.346153846152
+     "exact_rate": 0.23076923076923078,
+     "mean_excess": 28182.69230769231
     },
     "pending_settle": {
      "n": 290,
-     "exact_rate": 0.41379310344827586,
-     "mean_excess": 23294.137931034482
+     "exact_rate": 0.1896551724137931,
+     "mean_excess": 33804.8275862069
     },
     "stale_processor": {
      "n": 130,
-     "exact_rate": 0.19230769230769232,
-     "mean_excess": 32927.692307692305
+     "exact_rate": 0.11538461538461539,
+     "mean_excess": 33009.230769230766
     },
     "unresolvable": {
      "n": 190,
-     "exact_rate": 0.39473684210526316,
-     "mean_excess": 18874.184210526317
+     "exact_rate": 0.3684210526315789,
+     "mean_excess": 18728.92105263158
     }
    },
    "ci": {
     "exact_rate": {
-     "point": 0.26479750778816197,
-     "low": 0.21739130434782608,
-     "high": 0.31329113924050633,
+     "point": 0.21495327102803738,
+     "low": 0.16927899686520376,
+     "high": 0.2613981762917933,
      "n_units": 276,
      "replicates": 2000
     },
     "mean_excess": {
-     "point": 25202.109034267913,
-     "low": 20596.113846153847,
-     "high": 29852.259493670885,
+     "point": 25878.317757009347,
+     "low": 21199.78025477707,
+     "high": 31341.069620253165,
      "n_units": 276,
      "replicates": 2000
     },
     "pass_at_k": {
-     "point": 0.26479750778816197,
-     "low": 0.22885572139303484,
-     "high": 0.3004694835680751,
+     "point": 0.21495327102803738,
+     "low": 0.18055555555555555,
+     "high": 0.24757281553398058,
      "n_units": 276,
      "replicates": 2000
     },
     "premature_rate": {
-     "point": 0.4766355140186916,
-     "low": 0.4200626959247649,
-     "high": 0.5345345345345346,
+     "point": 0.4392523364485981,
+     "low": 0.38699690402476783,
+     "high": 0.49240121580547114,
      "n_units": 276,
      "replicates": 2000
     }
@@ -955,9 +955,9 @@
  ],
  "gate_vs_others_mean_gap": {
   "random": {
-   "point": -22064.91277258567,
-   "low": -26950.268370607027,
-   "high": -17386.382262996944,
+   "point": -22741.121495327105,
+   "low": -28385.972307692307,
+   "high": -17707.077170418004,
    "n_units": 276,
    "replicates": 2000
   },

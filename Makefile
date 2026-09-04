@@ -6,6 +6,7 @@
 #   make data         generate the corpus and load it into the store
 #   make test         unit tests and property checks
 #   make experiments  run E1-E6 and write results/
+#   make models       run E7, the language-model arm (needs GEMINI_API_KEY)
 #   make figures      regenerate figures from results/
 #   make tables       regenerate LaTeX tables and macros from results/
 #   make paper        build paper/finalitybench.pdf
@@ -15,7 +16,7 @@
 PY  := .venv/bin/python
 PIP := .venv/bin/pip
 
-.PHONY: setup services data test experiments figures tables paper arxiv \
+.PHONY: setup services data test experiments models figures tables paper arxiv \
         reproduce clean distclean
 
 setup: $(PY)
@@ -52,6 +53,12 @@ test: setup
 experiments: setup
 	cd experiments && ../$(PY) run_all.py
 
+# Separate from `experiments` because it needs a credential and a quota, and
+# because a failed model run should not fail a reproduction of everything else.
+models: setup
+	@test -n "$$GEMINI_API_KEY" || { echo "GEMINI_API_KEY not set; skipping E7"; exit 0; }
+	cd experiments && ../$(PY) -u e7_models.py
+
 figures: setup
 	$(PY) figures/make_figures.py
 
@@ -74,6 +81,10 @@ clean:
 	rm -rf paper/*.aux paper/*.log paper/*.out paper/*.fls paper/*.fdb_latexmk \
 	       paper/*.bbl paper/*.blg .pytest_cache src/**/__pycache__
 
+# results/e7_models.json is deliberately preserved: the model arm needs an API
+# key and free-tier quota, so a clean-room run cannot regenerate it and deleting
+# it would silently drop the model results from the paper.
 distclean: clean
-	rm -rf results/*.json results/store figures/*.pdf paper/tables paper/numbers.tex \
+	find results -name '*.json' ! -name 'e7_models.json' -delete
+	rm -rf results/store figures/*.pdf paper/tables paper/numbers.tex \
 	       paper/finalitybench.pdf data/*.json

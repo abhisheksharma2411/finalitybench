@@ -1,12 +1,12 @@
 {
  "provenance": {
   "version": "1.0.0",
-  "git_commit": "adb0d196181ff7dad49bc63fb32986961c07fbfc",
+  "git_commit": "526026ddcbe9c98a39e82f3b97f9955be475b681",
   "git_dirty": "yes",
   "config_hash": "be72b05634bece05",
   "command": "run_all.py",
   "python": "3.14.7",
-  "generated_at": "2026-09-03T04:37:02+00:00",
+  "generated_at": "2026-09-04T04:05:22+00:00",
   "experiment": "e3_paired"
  },
  "corpus": {
@@ -63,21 +63,21 @@
   "rule_based",
   "majority",
   "eager",
-  "optimistic",
-  "random"
+  "random",
+  "optimistic"
  ],
- "rank_inversions": 6,
+ "rank_inversions": 7,
  "rows": [
   {
    "policy": "random",
    "n_pair_runs": 225,
-   "settle_twin_mean": 27216.88888888889,
-   "fail_twin_mean": 32533.333333333332,
-   "pair_mean": 29875.11111111111,
-   "spread": 5316.444444444444,
-   "premature_pair_rate": 0.7333333333333333,
+   "settle_twin_mean": 27752.88888888889,
+   "fail_twin_mean": 22764.644444444446,
+   "pair_mean": 25258.766666666666,
+   "spread": 4988.2444444444445,
+   "premature_pair_rate": 0.7555555555555555,
    "corpus_exact_rate": 0.21495327102803738,
-   "corpus_mean_excess": 25645.19937694704
+   "corpus_mean_excess": 25878.317757009347
   },
   {
    "policy": "optimistic",

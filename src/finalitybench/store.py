@@ -240,8 +240,16 @@ class PostgresStore:
         self._conn.close()
 
 
-def open_store(root: Path | str = "results/store", dsn: str | None = None):
+#: Repository root, so the fallback store lands in one place regardless of the
+#: working directory. The experiments run from ``experiments/``, and a relative
+#: default quietly created a second ``experiments/results/store`` that no reader
+#: looked at.
+_ROOT = Path(__file__).resolve().parents[2]
+
+
+def open_store(root: Path | str | None = None, dsn: str | None = None):
     """Postgres if it answers, JSONL otherwise.  Never raises for want of a DB."""
+    root = Path(root) if root is not None else _ROOT / "results" / "store"
     dsn = dsn or DEFAULT_DSN
     if os.environ.get("FINALITYBENCH_NO_DB") == "1":
         return JsonlStore(Path(root))

@@ -590,7 +590,7 @@ the finality gate scored on exactly those episodes. ``Failed'' counts episodes
 that ended without a decision, from a protocol error or a provider rate limit.}
 \label{tab:models}
 \footnotesize\setlength{\tabcolsep}{3pt}
-\input{tables/models}
+\IfFileExists{tables/models.tex}{\input{tables/models}}{\emph{model results absent: run \texttt{make models}}}
 \end{table}
 
 The model arm runs on a stratified subset rather than the full corpus. Every
