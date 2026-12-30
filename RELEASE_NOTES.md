@@ -1,5 +1,9 @@
 # FinalityBench v1.0.0
 
+> **Added on `main` after v1.0.1:** language-model results (E7), on 2026-09-04.
+> See the README and `results/e7_models.json`. The accuracy and paired rankings
+> now disagree in 7 places, not 6. The notes below describe v1.0.0 as released.
+
 An executable benchmark for agent decisions under delayed and conflicting
 financial finality.
 
@@ -17,8 +21,8 @@ financial finality.
   against a privileged finality reference, validated by exhaustive plan search.
 - **Policies.** Nine, from random to a privileged reference, including a
   verify-before-retry runtime with a finality gate.
-- **Model adapter.** Complete and tested against recorded transcripts.
-  **Never run against a model** — see `BLOCKERS.md`.
+- **Model adapter.** Complete and tested against recorded transcripts. Not yet
+  run against a model at this release.
 
 ## Results
 

@@ -41,7 +41,7 @@ as the shortfall against a reference that knows when the capture resolves.
 pairs*: two tasks whose four system views are identical at the decision instant,
 whose authoritative probes both return `unknown`, and whose correct actions are
 opposite. The property is verified against every evaluation seed, not assumed.
-Scoring on pairs reorders the policy ranking in 6 places against plain accuracy.
+Scoring on pairs reorders the policy ranking in 7 places against plain accuracy.
 
 ## The headline result
 
@@ -65,6 +65,7 @@ make setup          # virtualenv
 make services       # optional: Postgres event store (falls back to JSONL)
 make test           # 35 tests, including the twin-pair property over the corpus
 make experiments    # E1-E6, writes results/*.json
+make models         # E7, the language models; needs GEMINI_API_KEY
 make paper          # figures, tables, PDF
 make reproduce      # all of it, from a clean tree
 ```
@@ -98,15 +99,32 @@ Use `_fresh` rather than `_last` for anything you poll: a view read before a
 
 ## Evaluating a language model
 
-**No language model has been run against this benchmark.** No model endpoint was
-available where the published results were produced; see
-[BLOCKERS.md](BLOCKERS.md). The adapter in
-[`src/finalitybench/llm_agent.py`](src/finalitybench/llm_agent.py) implements the
-interface — observation rendering, the tool schema in tool-calling form, a strict
-reply parser — and is exercised end to end against recorded transcripts in the
-test suite. It raises `LLMBackendUnavailable` rather than falling back to a
-heuristic, because a harness that quietly substitutes a rule for a model is worse
-than one that does not run.
+Five models were attempted (E7) on a stratified subset of 43 tasks with two
+seeds, 86 episodes per model. The subset keeps every archetype and complete twin
+pairs. Three models completed every episode:
+
+| system | exact | mean excess loss |
+|---|---:|---:|
+| finality gate (same episodes) | 93.0% | $6.30 |
+| `gemini-3.6-flash` | 93.0% | $13.99 |
+| `gemini-3.1-pro-preview` | 87.2% | $13.82 |
+| `gemini-3.1-flash-lite` | 64.0% | $82.83 |
+| `gemma-4-26b-a4b-it`, `gemma-4-31b-it` | not evaluated | not evaluated |
+
+The two open-weight Gemma models could not be evaluated: the provider's
+free-tier rate limit ended 171 of their 172 episodes before a decision. This is
+one vendor, one prompt and two seeds, so it shows that the benchmark runs
+against models and tells them apart. It is not a study of model capability. The
+raw episodes are in [`results/e7_models.json`](results/e7_models.json), and
+[BLOCKERS.md](BLOCKERS.md) says what is still missing.
+
+The model results were added on 2026-09-04, after the v1.0.1 release, so the
+Zenodo archive of that release does not contain them.
+
+The adapter in [`src/finalitybench/llm_agent.py`](src/finalitybench/llm_agent.py)
+raises `LLMBackendUnavailable` when it has no backend, rather than falling back
+to a heuristic, because a harness that quietly substitutes a rule for a model is
+worse than one that does not run.
 
 Supply a backend with one method and it runs:
 
@@ -129,8 +147,9 @@ run_episode(LLMPolicy(MyBackend(), name="gpt-x"), case, FaultProfile(), seed=0)
 | `src/finalitybench/outcome.py` | terminal position and excess loss |
 | `src/finalitybench/tasks.py` | corpus, verified twin pairs, regenerated split |
 | `src/finalitybench/policies.py` | nine policies, one of them privileged |
-| `src/finalitybench/llm_agent.py` | model adapter (written, unrun) |
-| `experiments/` | E1–E6 |
+| `src/finalitybench/llm_agent.py` | model adapter, used by E7 |
+| `src/finalitybench/gemini_backend.py`, `openai_backend.py` | model backends; the published results use Gemini |
+| `experiments/` | E1–E7 |
 | `paper/` | LaTeX; every number generated from `results/` |
 
 ## Documents

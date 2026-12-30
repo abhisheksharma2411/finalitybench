@@ -3,36 +3,25 @@
 Things that could not be done in the environment where these results were
 produced, what was done instead, and what it costs the paper.
 
-## 1. No language model endpoint — unresolved, and it is the significant one
+## 1. Language models — resolved for hosted models, open for open-weight ones
 
 **What was blocked.** The specification asks for at least two open models and
-one frontier model to be evaluated. No model API credentials were available. An
-attempt to inspect the environment for a configured endpoint was correctly
-refused by the sandbox as a credential scan, and no further attempt was made:
-hunting for keys is not something a benchmark harness should do, and using a
-credential found lying in an environment would be wrong regardless of whether it
-worked.
+one frontier model. No model endpoint was available when v1.0.0 and v1.0.1 were
+released, so those releases report programmatic policies only.
 
-**What was done instead.** The model arm is unrun and stated as unrun — in the
-abstract, in the limitations section, and here. Nine programmatic policies were
-evaluated instead, spanning from random to a privileged reference, and they are
-described as what they are: hand-written procedures, not stand-ins for agents
-that reason. The ReAct and reflection policies are ablations of the *control
-structure* with no language model in them, included precisely so that the
-contribution of the loop shape can be separated from whatever reasons inside it.
+**What was done since.** The model arm (E7) was run on 2026-09-04. Five models
+were attempted on a stratified subset of 43 tasks with two seeds. Three hosted
+Gemini models, one of them frontier-tier, completed all 86 episodes each. The
+results are in `results/e7_models.json`, in the README and in the paper.
 
-The adapter (`src/finalitybench/llm_agent.py`) is complete: observation
-rendering, the tool schema in the shape a tool-calling API expects, a strict
-parser that rejects unknown tools rather than coercing them, and the same
-`Policy` surface every other policy implements. It is exercised end to end in
-the test suite against a replayed transcript. It raises
-`LLMBackendUnavailable` when no backend is supplied and never degrades to a
-heuristic.
+**What is still blocked.** Both open-weight models, `gemma-4-26b-a4b-it` and
+`gemma-4-31b-it`, were stopped by the provider's free-tier rate limit. Between
+them they finished one episode out of 172, so they are reported as not
+evaluated.
 
-**What it costs.** The paper cannot say anything about how any model performs.
-It claims only that the environment, the pairing construction and the oracle
-work, demonstrated on policies we wrote. Any reader wanting model numbers has to
-supply a backend and re-run; that is one class with one method.
+**What it costs.** The paper says nothing about open-weight models. Its model
+results cover one vendor, one prompt and a subset of the corpus, and they should
+be read with that scope.
 
 ## 2. GitHub authentication — resolved at publication time
 
@@ -41,12 +30,11 @@ proceeded against a local git repository with commits and a tag, and
 `PUBLISH.md` records the exact push and deposit steps. Nothing in the build or
 the experiments depends on network access.
 
-## 3. Zenodo deposit — deferred
+## 3. Zenodo deposit — resolved
 
-No Zenodo token was configured. The DOI placeholder in the paper's Artifact
-Availability section is filled in by `scripts/insert_doi.py` once the deposit
-exists, which is the same one-step process used for the companion HoldSpec
-artifact.
+The artifact is archived at
+[10.5281/zenodo.22262591](https://doi.org/10.5281/zenodo.22262591). The archived
+release is v1.0.1, which predates the model results.
 
 ## Not blockers
 
