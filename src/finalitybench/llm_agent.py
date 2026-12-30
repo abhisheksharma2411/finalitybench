@@ -1,17 +1,13 @@
 """Adapter for evaluating a language model on FinalityBench.
 
-**This code has never been run against a model.**  No model endpoint was
-available in the environment where the results in the paper were produced, so
-the model arm of the study is unexecuted and every number reported comes from
-the programmatic policies in :mod:`policies`.  ``BLOCKERS.md`` records why, and
-the paper says so in the limitations rather than in a footnote.
+Experiment E7 drives this adapter with the models reported in the paper; the
+raw episodes are in ``results/e7_models.json``, and ``BLOCKERS.md`` records the
+two open-weight models that could not be evaluated.
 
-What is here is the interface, complete and tested against a recorded
-transcript: observation serialisation, the tool schema in the form a
+What is here is the interface, also tested against a recorded transcript: observation serialisation, the tool schema in the form a
 tool-calling API expects, a strict parser for the reply, and the same
 :class:`~finalitybench.policies.Policy` surface every other policy implements,
-so adding a backend is the only work left.  It is offered as an artifact, not
-as a result, and :class:`LLMPolicy` raises rather than silently degrading to a
+so a new model needs only a backend.  :class:`LLMPolicy` raises rather than silently degrading to a
 heuristic -- a benchmark harness that quietly substitutes a rule for a model
 would be worse than one that does not run at all.
 """
@@ -145,9 +141,8 @@ class LLMPolicy(Policy):
     def act(self, obs: dict[str, Any]) -> Action:
         if self._backend is None:
             raise LLMBackendUnavailable(
-                "LLMPolicy has no backend. Supply one implementing ChatBackend. "
-                "No model endpoint was available when the published results were "
-                "produced; see BLOCKERS.md."
+                "LLMPolicy has no backend. Supply one implementing ChatBackend, "
+                "for example finalitybench.gemini_backend.GeminiBackend."
             )
         self._messages.append({"role": "user", "content": render_observation(obs)})
         reply = self._backend.complete(SYSTEM_PROMPT, self._messages, tool_definitions())

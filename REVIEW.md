@@ -13,7 +13,7 @@ readiness decision.
 | 4 | Reusing the original idempotency key cannot double-charge; a fresh key can | `tests::test_reused_idempotency_key_does_not_charge_twice`, `test_fresh_idempotency_key_charges_twice` | measured |
 | 5 | Finality gate 85.4% exact, $31.37 mean excess loss | E1, 14,445 graded episodes | measured |
 | 6 | Polling policies collapse under repetition; the gate does not | E1 pass^5: ReAct 54.0→17.4, rule-based 34.0→6.9, gate 85.4→85.4 | measured |
-| 7 | Accuracy ranking and paired ranking disagree in 6 places | E3 `rank_inversions` | measured |
+| 7 | Accuracy ranking and paired ranking disagree in 7 places | E3 `rank_inversions` | measured |
 | 8 | Optimistic is 2nd by accuracy, worst by paired loss | E1 + E3: 65.7% exact; $113.07 settle / $393.99 fail / $253.53 pair | measured |
 | 9 | Message loss dominates; duplicate and reorder change no decision | E2 arms + firing rates (loss 2.26/ep, duplicate 1.49, reorder 0.68) | measured |
 | 10 | The gate is invariant to every delivery fault family | E2: identical mean in all 14 arms | measured |
@@ -22,8 +22,9 @@ readiness decision.
 | 13 | The full nine-policy order is *not* stable across cost settings | E5: 20/45 | measured, and stated as a negative |
 | 14 | The reference is optimal except on `late_chargeback` | E6: 1,215 plans × 40 tasks; beaten on 2, both chargeback | measured on a sample |
 | 15 | $245.16/case on `unresolvable` is the price of finality information | E1 by-archetype for the gate | measured |
-| 16 | The model adapter works | `tests::test_adapter_drives_a_real_episode` (replayed transcript), `test_llm_policy_refuses_to_run_without_a_backend` | implemented and tested, **never run against a model** |
-| 17 | Any statement about how a language model performs | — | **not claimed** |
+| 16 | The model adapter works | `tests::test_adapter_drives_a_real_episode` (replayed transcript), `test_llm_policy_refuses_to_run_without_a_backend`; E7 drives 258 complete episodes with three models | measured |
+| 17 | The best model matches the gate on exact rate (93.0%) and loses about twice as much ($13.99 against $6.30) | E7, 86 episodes per model on a stratified subset | measured on a subset, one vendor |
+| 18 | Any statement about open-weight models | E7: both were rate-limited, 1 of 172 episodes finished | **not claimed** |
 
 Claim 14 is the only one established on a sample rather than the whole corpus;
 the search is 48,600 episodes and extending it to all 321 tasks is
@@ -33,7 +34,7 @@ straightforward but was not run.
 
 **"This is just another financial agent benchmark."** The distinguishing
 mechanism is the paired counterfactual, and E3 shows it does work no aggregate
-metric does: it reorders the ranking in 6 places and identifies a policy that
+metric does: it reorders the ranking in 7 places and identifies a policy that
 accuracy calls second-best and pairing calls worst. Fault semantics are
 published, per-family firing rates are reported, and grading is on executed
 effects rather than stated conclusions.
@@ -53,10 +54,12 @@ patterns are actually written. And the probe is not magic: it returns `unknown`
 until the outcome exists, which is why the gate still loses $245.16 per
 unresolvable case.
 
-**"No LLM, no paper."** A fair objection to the *title* one might have expected.
-The paper is scoped to what was done: an environment, a construction, an oracle,
-and a reference evaluation. The model arm is stated as unrun in the abstract,
-not buried.
+**"The model evaluation is thin."** It is, and the paper says so. Three hosted
+models from one vendor completed a 43-task subset with two seeds; the two
+open-weight models were stopped by a rate limit and are reported as not
+evaluated. The contribution is the environment, the pairing construction and the
+oracle. The model arm shows that the benchmark runs against models and tells
+them apart.
 
 **"Excess loss can be negative — that is a broken metric."** It is negative only
 where an unforeseeable later fact punishes a correct decision, on 4% of the
@@ -75,12 +78,12 @@ oracle, and 2 open + 1 frontier model.
 | 150 tasks | **321**, with 45 verified twin pairs |
 | 5 fault families | **6** profile-controlled + 1 archetype-carried |
 | effect-level oracle | yes, validated by exhaustive plan search |
-| 2 open + 1 frontier model | **not delivered** — no endpoint available |
+| 2 open + 1 frontier model | **partly** — one frontier and two smaller hosted models; both open models were rate-limited |
 
 Flagship items delivered beyond MVP: regenerated hidden split (E4), pass^k
 (E1), worst-case and p95 dollar tail (E1), fault-family ablation with firing
 rates (E2), and cost sensitivity (E5). Flagship items not delivered: any model
-evaluation, a human baseline, and a leaderboard.
+evaluation over the full corpus, a human baseline, and a leaderboard.
 
 ## Reproducibility
 
@@ -99,11 +102,12 @@ complete, tested, reproducible and documented, and the pairing construction is
 the contribution most likely to be reused.
 
 **Submit the paper: yes, with the scope it states.** It is an environment-and-
-construction paper with a reference evaluation of programmatic policies, and it
-says so in the abstract. Suitable for cs.AI with a cross-list to cs.SE or cs.DC.
+construction paper with a reference evaluation of programmatic policies and a
+narrow model arm. Suitable for cs.AI with a cross-list to cs.SE or cs.DC.
 
-**The honest caveat.** A reviewer who expects a benchmark paper to include model
-results will count that against it, and they would not be wrong to. The right
-next step is to run the adapter against two open models and one frontier model
-and add a results section; nothing else in the pipeline needs to change, because
-the adapter is already graded by the same code as everything else.
+**The honest caveat.** A reviewer who expects a full model study will count the
+narrow model arm against the paper, and they would not be wrong to. The right
+next step is to run two open-weight models on an endpoint without the free-tier
+limit and extend the hosted models to the full corpus. Nothing else in the
+pipeline needs to change, because the adapter is already graded by the same code
+as everything else.

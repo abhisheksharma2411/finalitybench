@@ -113,8 +113,7 @@ tuning-transfer study against a regenerated split, and a sensitivity sweep over
 the cost constants.
 \end{itemize}
 
-The model arm is deliberately narrow. It runs five models on a stratified subset that fits a free-tier quota, not the full corpus, and two of the five could not be evaluated at all because the provider's rate limit for them ended every episode before it finished. Section~
-ef{sec:limits} says what that leaves unsettled.
+The model arm is deliberately narrow. It runs five models on a stratified subset that fits a free-tier quota, not the full corpus, and two of the five could not be evaluated at all because the provider's rate limit for them ended every episode before it finished. Section~\ref{sec:limits} says what that leaves unsettled.
 
 \section{Related work}
 
@@ -781,6 +780,7 @@ after it, and it is the same for every unprivileged policy. Separating that
 component from avoidable loss is one of the things an effect-level oracle buys.
 
 \section{Limitations}
+\label{sec:limits}
 
 \textbf{The model arm is narrow.} Five models were attempted on a
 \modelSubsetEpisodes-episode stratified subset. \nModelsBlocked{} of them,
@@ -791,13 +791,11 @@ one prompt, one temperature setting, and two seeds is not a study of model
 capability; it establishes that the benchmark runs against models, discriminates
 between them, and that the strategy it rewards is discoverable.
 
-\textbf{The earlier version of this paper evaluated no model at all.} The adapter in
-\texttt{llm\_agent.py} implements the interface---observation rendering, tool schema and a strict reply parser. It is exercised
-end to end against recorded transcripts in the test suite, but it has never called a model, because no model
-endpoint was available in the environment where these results were produced. It
-raises rather than falling back to a heuristic. Everything reported here is a
-property of the benchmark and of hand-written policies; nothing here is evidence
-about any language model.
+\textbf{The adapter is strict.} \texttt{llm\_agent.py} accepts only a valid tool
+call. A reply that is anything else ends the episode and is counted as a failure,
+and a missing backend raises an error rather than falling back to a heuristic.
+The model results therefore describe models under this protocol, not under a
+harness that repairs their output.
 
 \textbf{The policies are ours.} A hand-written ReAct-shaped procedure is an
 ablation of the control structure, not a stand-in for an agent that reasons. It
@@ -833,7 +831,8 @@ survives repetition, and the loss it cannot avoid puts a price on finality
 information itself.
 
 The benchmark, the generator, the fault engine and the model adapter are
-released so that the arm this paper leaves unrun can be run.
+released so that the model arm, which is narrow here, can be extended to more
+models and to the full corpus.
 
 \section*{Artifact availability}
 

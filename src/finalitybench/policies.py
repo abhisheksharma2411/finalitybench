@@ -16,8 +16,8 @@ It also means excess loss can occasionally go negative, on the rare tasks where
 a later fact punishes a decision that was correct when it was made.  That is
 reported rather than clipped.
 
-None of these policies is a language model.  See ``llm_agent.py`` and
-``BLOCKERS.md`` for why the model arm of the study is unrun.
+None of these policies is a language model.  Models run through ``llm_agent.py``
+and are reported separately, in experiment E7.
 """
 
 from __future__ import annotations
